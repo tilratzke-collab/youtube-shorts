@@ -71,6 +71,45 @@ def riser(d=1.2, f0=200, f1=1600):
     s = np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.35 + band(rng.normal(size=len(t)), 800, 6000) * 0.3
     return norm(s * (t / d) ** 2)
 
+def chirp(d=0.12, f0=2600, f1=4200):
+    """One bird chirp (use several in a row)."""
+    t = tt(d); f = f0 + (f1 - f0) * (t / d) ** 0.6
+    return norm(np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / d) ** 2)
+def birds(d, n=6, seed=0):
+    """A few chirps spread over d seconds."""
+    r = np.random.default_rng(seed); x = np.zeros(int(d * SR))
+    for _ in range(n):
+        at = int(r.uniform(0, d - 0.5) * SR)
+        for k in range(r.integers(2, 5)):
+            c = chirp(r.uniform(.06, .12), r.uniform(2200, 3200), r.uniform(3600, 5200)) * r.uniform(.5, 1)
+            i = at + int(k * 0.13 * SR); x[i:i + len(c)] += c[:len(x) - i]
+    return norm(x)
+def pop(d=0.09):
+    """Bubble pop for labels and icons appearing."""
+    t = tt(d); f = 900 * np.exp(-t * 30) + 300
+    return norm(np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 40))
+def cash(d=0.9):
+    """Cash register 'ka-ching'."""
+    k = np.zeros(int(d * SR)); h = tick(0.04); k[:len(h)] += h
+    b = tone([2093, 2637, 3136], d - 0.08, 4); k[int(0.08 * SR):int(0.08 * SR) + len(b)] += b * 0.8
+    return norm(k)
+def bell(d=1.2):
+    """Cow bell / hand bell."""
+    return tone([540, 812, 1190, 1680], d, 3.5)
+def buzz(d=1.0, f=190):
+    """Fly buzzing."""
+    t = tt(d); ph = 2 * np.pi * np.cumsum(f + 25 * np.sin(2 * np.pi * 6 * t)) / SR
+    x = (ph / np.pi % 2 - 1) * (0.6 + 0.4 * np.sin(2 * np.pi * 23 * t))
+    return norm(band(x, 150, 3000) * np.clip(t / .05, 0, 1) * np.clip((d - t) / .1, 0, 1))
+def boing(d=0.45):
+    """Cartoon spring for jumps and surprise."""
+    t = tt(d); f = 160 + 140 * np.sin(2 * np.pi * 9 * t) * np.exp(-t * 5)
+    return norm(np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 6))
+def knock(d=0.25):
+    """Wooden knock (gavel, door)."""
+    t = tt(d); s = np.sin(2 * np.pi * 220 * t) * np.exp(-t * 40) + band(rng.normal(size=len(t)), 300, 3000) * np.exp(-t * 70) * 0.6
+    return norm(s)
+
 class Track:
     def __init__(self, argv):
         self.words = json.load(open(argv[1])); self.dur = float(argv[2]); self.path = argv[3]

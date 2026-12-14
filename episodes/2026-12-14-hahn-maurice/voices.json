@@ -1,0 +1,29 @@
+{
+  "_doc": "Stimme je Sprecher: model = Datei in voices/ ohne .onnx, speaker = Sprecher-ID im Modell (thorsten_emotional: 0 amused, 1 angry, 2 disgusted, 3 drunk, 4 neutral, 5 sleepy, 6 surprised, 7 whisper), pitch = Tonhöhe (1.0 = original, rubberband, Tempo bleibt), length = Sprechtempo (größer = langsamer), gain = Lautstärke-Faktor nach dem Angleichen.",
+  "ERZÄHLER": {
+    "model": "de_DE-thorsten-high",
+    "length": 1.05
+  },
+  "NACHBAR": {
+    "model": "de_DE-thorsten_emotional-medium",
+    "speaker": 1,
+    "pitch": 1.12,
+    "length": 0.95
+  },
+  "BESITZERIN": {
+    "model": "de_DE-kerstin-low",
+    "length": 1.12
+  },
+  "RICHTER": {
+    "model": "de_DE-thorsten_emotional-medium",
+    "speaker": 4,
+    "pitch": 0.9,
+    "length": 1.12
+  },
+  "MAURICE": {
+    "model": "de_DE-thorsten_emotional-medium",
+    "speaker": 0,
+    "pitch": 1.5,
+    "gain": 0.9
+  }
+}

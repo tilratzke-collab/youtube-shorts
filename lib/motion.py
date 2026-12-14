@@ -115,11 +115,12 @@ def draw_crack(c, pts, prog, width=5, glow=(255, 90, 40)):
     c.drawPath(pth, P(glow, 0.9, stroke=width * 4.2, blur=width * 2.4, blend=skia.BlendMode.kPlus))
     c.drawPath(pth, P((255, 60, 40), 1, stroke=width * 1.6))
     c.drawPath(pth, P((255, 236, 200), 1, stroke=width * 0.6))
-def stamp(c, label, x, y, t0, t, col=(214, 36, 46), size=100, w=230, h=66, rot=-9, s0=2.6):
+def stamp(c, label, x, y, t0, t, col=(214, 36, 46), size=100, w=230, h=66, rot=-9, s0=2.6, alpha=1.0):
     """Rubber-stamp slam ("FALSCH", "BESTÄTIGT" ...) appearing at t0."""
-    if t < t0: return
+    if t < t0 or alpha <= 0.01: return
+    w = max(w, (font(size).measureText(label) + 6 * (len(label) - 1)) / 2 + 30)   # box always fits the text
     s = s0 - (s0 - 1) * eback((t - t0) / 0.25, 1.2)
-    a = eio((t - t0) / 0.08)
+    a = eio((t - t0) / 0.08) * alpha
     c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
     c.drawRRect(rr(-w, -h, w, h, 16), P(col, a, stroke=12))
     text(c, label, 0, 2, size, col, a, shadow=False, spacing=6)
