@@ -14,7 +14,7 @@ Skripte, Bildtexte, Beschreibungen und der Abschlussbericht sind auf Deutsch.
 3. **Nur die kostenlose Stimme Thorsten** (Piper, `tools/tts.sh`). Nie ElevenLabs oder andere kostenpflichtige Stimmen: das kostet den Besitzer Geld.
 4. **Alles im Code zeichnen.** Keine fremden Bilder, Fotos, Logos, Musik oder Videoclips (Lizenzen). Keine echten Personen im Bild. Soundeffekte nur aus `lib/sfx.py`.
 5. **Keine Rückfragen.** Geplante Läufe hat niemand im Blick. Wenn ein Schritt nicht geht: dort aufhören, das Fertige committen, im Abschlussbericht erklären, was fehlt.
-6. Commits gehen **direkt auf `main`** dieses Repos (für die Automatik so gewollt). Kein Force-Push auf `main`. Videodateien nie committen (`episodes/*/out/` ist ignoriert): Videos gehen über `tools/publish.sh` als Release-Asset.
+6. Commits gehen **direkt auf `main`** dieses Repos (für die Automatik so gewollt). Kein Force-Push auf `main`. Videodateien nie auf `main` committen (`episodes/*/out/` ist ignoriert): Videos gehen nur über `tools/publish.sh` auf den eigenen Branch `videos`.
 
 ## Wochenlauf Schritt für Schritt
 
@@ -31,7 +31,7 @@ Skripte, Bildtexte, Beschreibungen und der Abschlussbericht sind auf Deutsch.
 7. **Ton:** `EP/sfx.py` mit `lib/sfx.py` (Beispiel in der Beispielepisode): Whoosh vor jedem Schnitt, Thud bei Text-Slams, Boom/Crack bei Einschlägen, Ding bei Lösungen, leise Klangteppiche.
 8. **Bauen:** `bash tools/build.sh EP` → `EP/out/<ordner>.mp4`. Anforderungen: 1080×1920, ≤ 59 s. Danach `python tools/check.py EP/out/mix.wav EP/text/display.txt`: muss so viele Wörter erkennen wie auf der reinen Stimme (sonst sind die Effekte zu laut).
 9. **Verpackung** (Skills `yt-package`, `yt-seo`): Titel ≤ 60 Zeichen (besser ≤ 45), nicht gleich dem Cover-Text; mit `python3 .claude/skills/yt-package/title.py --title "..." --thumb "..."` prüfen (englisch geprägt: nur Länge/Dopplung zählen). Beschreibung: 2 Sätze Inhalt, „Zum Nachmachen“ falls vorhanden, `Quellen:` mit 1-2 Links, 3 Hashtags. 8-12 Tags. `EP/meta.json` schreiben (Felder wie in der Beispielepisode) und `EP/script.md` (Beats-Tabelle, Faktencheck mit ✓/⚠ und Links).
-10. **Öffentliche Video-URL:** `bash tools/publish.sh EP` (GitHub-Release-Asset, letzte Zeile = URL). Als `video_url` in meta.json eintragen.
+10. **Öffentliche Video-URL:** `bash tools/publish.sh EP` (legt das Video auf den Branch `videos`, letzte Zeile = dauerhafte raw-URL über den Commit-SHA; Releases sind aus Claude-Sitzungen nicht erlaubt). Als `video_url` in meta.json eintragen. Metricool kopiert das Video beim Anlegen auf seinen eigenen Server.
 11. **Metricool-Entwurf:** Brand per `getBrandSettings` (die Brand mit verbundenem YouTube-Kanal; Zeitzone von dort). Termin: nächster Donnerstag 17:30 Ortszeit (oder der beste Slot aus `getBestTimeToPostByNetwork` für youtube an Donnerstag/Freitag), nie in der Vergangenheit. `createScheduledPost` mit
     ```json
     {"draft": true, "autoPublish": true, "providers": [{"network": "youtube"}],

@@ -7,7 +7,7 @@ Einmal pro Woche baut Claude hier selbstständig einen neuen deutschen Short:
 3. Voiceover mit der kostenlosen Stimme „Thorsten“
 4. Animiertes Video (alles im Code gezeichnet, Soundeffekte synthetisch, keine fremden Bilder)
 5. Titel, Beschreibung mit Quellen, Tags
-6. Video als Release dieses Repos hochladen und in **Metricool als Entwurf** anlegen
+6. Video auf den Branch `videos` dieses Repos legen (öffentlicher Link) und in **Metricool als Entwurf** anlegen
 
 **Veröffentlicht wird nichts ohne dich.** Du bekommst eine Benachrichtigung, schaust dir den Entwurf in
 Metricool an und gibst ihn frei oder planst ihn ein. Vor der Freigabe: Faktencheck in
@@ -38,6 +38,7 @@ Ergebnis: `episodes/2026-12-14-flugzeugfenster/out/2026-12-14-flugzeugfenster.mp
 | `lib/motion.py` | Animations-Baukasten: Schrift, Untertitel, Übergänge, Wackler, Körnung, Stempel |
 | `lib/sfx.py` | Synthetische Soundeffekte |
 | `tools/` | Setup, Stimme, Wort-Zeiten, Verständlichkeits-Check, Build, Upload |
+| Branch `videos` | Nur die fertigen Videodateien (je Commit das neueste) |
 | `.claude/skills/` | YouTube-Skills (Skript, Titel, SEO, …) |
 
 ## Lizenzen und Danke

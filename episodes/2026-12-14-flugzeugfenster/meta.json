@@ -1,6 +1,6 @@
 {
   "slug": "2026-12-14-flugzeugfenster",
-  "status": "freigegeben",
+  "status": "entwurf-in-metricool",
   "title": "Wie eine Ecke 1954 zwei Jets zerriss",
   "cover_text": "KEIN DESIGN-ZUFALL",
   "description": "Warum sind Flugzeugfenster rund? Weil enge Ecken 1954 zwei Passagierjets vom Typ de Havilland Comet in der Luft zerbrechen ließen.\nNach dem zweiten Absturz fanden Ingenieure die Ursache in einem riesigen Wasserbecken: Materialermüdung, die an einer Ecke beginnt.\n\nZum Nachmachen: Schneide in zwei Blätter Papier vom Rand aus einen kurzen Schlitz. Stanze beim zweiten ein rundes Loch ans Ende des Schlitzes. Dann zieh beide auseinander und schau, welches weiterreißt.\n\nQuellen:\nFAA, Lessons Learned: https://www.faa.gov/lessons_learned/transport_airplane/accidents/G-ALYV\nBritisches Unterhaus zum Untersuchungsbericht, 1955: https://api.parliament.uk/historic-hansard/commons/1955/feb/16/comet-aircraft-accidents-report-of\n\n#Luftfahrt #Flugzeug #Physik",
@@ -18,6 +18,10 @@
   ],
   "category": "SCIENCE_TECHNOLOGY",
   "duration_s": 45.2,
-  "video_url": null,
-  "metricool": null
+  "video_url": "https://raw.githubusercontent.com/tilratzke-collab/youtube-shorts/b74b298cabc81ee3c45f1e9fcd13700c5d94609a/2026-12-14-flugzeugfenster.mp4",
+  "metricool": {
+    "draft": true,
+    "date": "2026-12-17T17:30:00 Europe/Berlin",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8899917&openWithPostUuid=-7667006198191666832"
+  }
 }
