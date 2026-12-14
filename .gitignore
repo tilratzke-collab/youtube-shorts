@@ -1,0 +1,6 @@
+.venv/
+.cache/
+voices/
+episodes/*/out/
+__pycache__/
+*.pyc
