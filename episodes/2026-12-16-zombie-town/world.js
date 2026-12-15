@@ -6,7 +6,11 @@ import { WORDS } from "./lib/words.js";
 import { ZombieMonster, MDANCE, monsterDance } from "./lib/monster.js";
 const nrm = (s) => s.toLowerCase().replace(/[^a-z0-9']/g, "");
 /** start time of the nth word that equals `w` exactly (case and punctuation ignored) */
-function wt(w, nth = 1) { let k = 0; for (const x of WORDS) if (nrm(x[0]) === nrm(w) && ++k === nth) return x[1]; throw new Error("word not found: " + w + " #" + nth); }
+// music-only dance break: BRK_LEN s inserted at story time BRK_AT (words.json has the real, shifted times;
+// the world runs in story time, run2 plays the break with its own shots)
+const BRK_AT = 3.95, BRK_LEN = 1.0;
+const story = (x) => (x >= BRK_AT + BRK_LEN ? x - BRK_LEN : x);
+function wt(w, nth = 1) { let k = 0; for (const x of WORDS) if (nrm(x[0]) === nrm(w) && ++k === nth) return story(x[1]); throw new Error("word not found: " + w + " #" + nth); }
 const { THREE, V3, seg, eio, eout, ein, clamp, lerp } = B;
 const DUR = 63.0, PI = Math.PI;
 const { renderer, cam } = B.createStage("world-canvas", { exposure: 1.0, tone: "neutral" });
@@ -122,10 +126,11 @@ function pose(t) {
     const cured = t >= cureTime(GIANT) + 0.4;
     if (giant.isZombie === cured) giant.setZombie(!cured);
     let p = cured ? MDANCE.party(bt) : monsterDance(bt, 4);
+    if (window.__brk) p = (t - BRK_AT) < 0.5 ? MDANCE.pogo(bt) : MDANCE.noodle(bt);   // the wild solo
     if (t > hitTime(GIANT) && !cured) p = { ...monsterDance(beat(hitTime(GIANT)), 4), face: "zblink", energy: 0.2 };
     // dance break: the head pops off its neck, spins once and lands back on
     const u = seg(t, 3.95, 4.92);
-    if (u > 0 && u < 1) p = { ...p, headPop: 4 * 3.2 * u * (1 - u), head: [eio(u) * PI * 2, 0], headTilt: Math.sin(u * PI * 6) * 0.4 };
+    if (u > 0 && u < 1 && !window.__brk) p = { ...p, headPop: 4 * 3.2 * u * (1 - u), head: [eio(u) * PI * 2, 0], headTilt: Math.sin(u * PI * 6) * 0.4 };
     put(giant, GIANT, 0, { ...p, t });
   }
 
@@ -391,6 +396,7 @@ const SH = [
 // ---------------------------------------------------------------- look: flashes, lines, tints, freezes, shake
 const F = (t, at, len = 0.18, a = 1) => (t >= at && t < at + len ? a * (1 - (t - at) / len) : 0);
 function look(t) {
+  if (window.__brk) { const k = Math.abs(Math.sin(Math.PI * beat(t))); return { vig: 0.4, flash: F(t, BRK_AT, 0.15, 0.6), lines: 0.35 + 0.3 * k, shake: 0.18 * k }; }
   const L = { vig: 0.35 };
   if (t >= T.started && t < T.neighbors) { L.tint = "#2f6b1f"; L.tintA = 0.16; L.vig = 0.65; }
   if (t >= T.neighbors && t < T.but) { L.tint = "#2a3a6a"; L.tintA = 0.3; L.vig = 0.6; }
@@ -406,4 +412,8 @@ function look(t) {
   return L;
 }
 
-run2({ renderer, cam, S, SH, DUR, pose, look });
+const BRK_SH = [
+  sh(BRK_AT, "town", hh(giant, -7), 0.05, 30, -8, { dd: -5, fov: 52 }),
+  sh(BRK_AT + 0.5, "town", hh(giant, -4), 0.75, 34, -11, { dyaw: -0.35, fov: 42 }),
+];
+run2({ renderer, cam, S, SH, DUR, pose, look, insert: { at: BRK_AT, len: BRK_LEN, SH: BRK_SH } });

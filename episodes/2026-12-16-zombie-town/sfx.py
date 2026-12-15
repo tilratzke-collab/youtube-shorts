@@ -17,6 +17,9 @@ def w(word, nth=1):
             if k == nth: return x["start"]
     raise KeyError(word)
 
+# music-only dance break of BRK_LEN s inserted at story time BRK_AT (words.json already has the shifted times)
+BRK_AT, BRK_LEN = 3.95, 1.0
+S = lambda x: x + BRK_LEN if x >= BRK_AT else x
 R = np.random.default_rng(5)
 def groan(d=1.0, f0=85, seed=0):
     r = np.random.default_rng(seed); t = tt(d); f = f0 * (1 + 0.08 * np.sin(2 * np.pi * 3 * t + r.uniform(0, 6))) * (1 - 0.15 * t / d)
@@ -57,9 +60,9 @@ with wave.open(os.path.join(HERE, "assets", "voice.wav")) as v:
     voice = np.frombuffer(v.readframes(v.getnframes()), np.int16) / 32768.0
 TS = dict(started=w("it"), hold=w("hold"), neighbors=w("he"), but=w("but"), then=w("then"), against=w("against"), lets=w("let's"), so=w("so"),
           well=w("well"), human=w("they", 7))
-DROP, IMPACT = 37.17, 49.67
+DROP, IMPACT = S(37.17), S(49.67)
 M = MU.Music(T.dur, 120, 0.17)
-for sec in [(0, TS["started"] - 0.05, "groove"), (TS["started"] - 0.05, 9.57, "break"), (9.57, TS["neighbors"], "villain"), (TS["neighbors"], TS["but"], "sad"),
+for sec in [(0, BRK_AT, "groove"), (BRK_AT, S(5.05), "battle"), (S(5.05), TS["started"] - 0.05, "groove"), (TS["started"] - 0.05, S(9.57), "break"), (S(9.57), TS["neighbors"], "villain"), (TS["neighbors"], TS["but"], "sad"),
             (TS["but"], TS["then"], "fight"), (TS["then"], DROP, "build"), (DROP, TS["so"], "battle"), (TS["so"], IMPACT - 0.12, "pre"),
             (IMPACT, TS["well"] - 0.1, "happy"), (TS["well"], T.dur, "outro")]:
     M.section(*sec)
@@ -73,13 +76,14 @@ for word, nth, g in [("zombie", 1, 0.35), ("except", 1, 0.3), ("still", 1, 0.3),
                      ("because", 1, 0.3), ("and", 3, 0.3), ("let's", 1, 0.35), ("they", 3, 0.3), ("i", 2, 0.4), ("i", 3, 0.35), ("so", 1, 0.3), ("even", 3, 0.3)]:
     T.put(whoosh(0.45), w(word, nth) - 0.25, g)
 T.put(groan(1.4, 80, 1), 0.0, 0.18)
-T.put(boing(0.45), 4.0, 0.5); T.put(thud(), 4.92, 0.7)                                    # giant's head pops off and lands
+T.put(MU.crash(1.6), BRK_AT, 0.55); T.put(roar(1.0, 5, 8), BRK_AT + 0.05, 0.3); T.put(whoosh(0.45), BRK_AT + 0.25, 0.35)   # wild solo
+T.put(boing(0.45), S(4.0), 0.5); T.put(thud(), S(4.92), 0.7)                                    # giant's head pops off and lands
 T.put(groan(1.0, 70, 4), w("and") - 0.1, 0.5)                                            # "they don't bite" lurch
 T.put(roar(1.4, 6, 5), w("dance") - 0.05, 0.35)
-T.put(crack(0.5), 7.62, 0.6); T.put(crack(0.4), 8.3, 0.4)                                # lightning
+T.put(crack(0.5), S(7.62), 0.6); T.put(crack(0.4), S(8.3), 0.4)                                # lightning
 T.put(zap(0.35), w("shot") + 0.02, 0.5); T.put(pop(), w("shot") + 0.05, 0.4)
 T.put(groan(1.2, 90, 6), w("and", 2) - 0.1, 0.45)
-T.put(boing(0.45), w("i") + 0.25, 0.7); T.put(thud(), 22.73, 0.8)                         # needle bends, freeze
+T.put(boing(0.45), w("i") + 0.25, 0.7); T.put(thud(), S(22.73), 0.8)                         # needle bends, freeze
 T.put(boing(0.6), w("why") + 0.3, 0.7)
 T.put(thud(140, 40, 0.5), w("strongest") + 0.42, 0.9); T.put(sparkle(), w("antidote") - 0.1, 0.45)
 T.put(roar(2.2, 14, 7), w("army") + 0.3, 0.5); T.put(boom(1.5), w("army") - 0.1, 0.5)

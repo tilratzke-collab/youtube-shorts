@@ -59,7 +59,10 @@ export function createHUD() {
 }
 
 /** Render loop with pose-before-camera, punch-ins, whip pans, motion blur and the HUD. */
-export function run2({ renderer, cam, S, SH, DUR, pose, look = () => ({}), punch = 0.12 }) {
+export function run2({ renderer, cam, S, SH: SH0, DUR, pose, look = () => ({}), punch = 0.12, insert = null }) {
+  // insert = {at, len, SH}: an extra stretch of `len` s at story time `at` (e.g. a music-only dance break) with its own shots;
+  // story time after it is shifted back by `len`, and window.__brk is true while it plays.
+  let SH = SH0;
   const hud = createHUD();
   const opt = { type: THREE.HalfFloatType, samples: 4 };
   const rtA = new THREE.WebGLRenderTarget(W, H, opt), rtAcc = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType });
@@ -72,7 +75,7 @@ export function run2({ renderer, cam, S, SH, DUR, pose, look = () => ({}), punch
 
   function frame(t, L) {
     const si = shotAt(t), s = SH[si], o = s[7] || {}, sc = s[6] || "town";
-    const t1 = si + 1 < SH.length ? SH[si + 1][0] : DUR, nx = SH[si + 1] && SH[si + 1][7];
+    const t1 = si + 1 < SH.length ? SH[si + 1][0] : (SH === SH0 ? DUR : insert.at + insert.len), nx = SH[si + 1] && SH[si + 1][7];
     pose(L.warp !== undefined ? L.warp : t, sc, t);
     // camera (same easing as B.director)
     const u = B.eio((t - s[0]) / Math.max(0.01, t1 - s[0]));
@@ -87,10 +90,13 @@ export function run2({ renderer, cam, S, SH, DUR, pose, look = () => ({}), punch
     return sc;
   }
   function render(t) {
-    t = clamp(t, 0, DUR - 0.001);
+    t = clamp(t, 0, DUR + (insert ? insert.len : 0) - 0.001);
+    const brk = !!insert && t >= insert.at && t < insert.at + insert.len;
+    if (insert && t >= insert.at + insert.len) t -= insert.len;
+    SH = brk ? insert.SH : SH0; window.__brk = brk;
     const L = look(t) || {};
     // automatic blur around whip cuts
-    const si = shotAt(t), o = SH[si][7] || {}, t1 = si + 1 < SH.length ? SH[si + 1][0] : DUR, nx = SH[si + 1] && SH[si + 1][7];
+    const si = shotAt(t), o = SH[si][7] || {}, t1 = si + 1 < SH.length ? SH[si + 1][0] : (SH === SH0 ? DUR : insert.at + insert.len), nx = SH[si + 1] && SH[si + 1][7];
     let blur = L.blur;
     if (!blur && ((o.whip && t - SH[si][0] < 0.2) || (nx && nx.whip && t1 - t < 0.12))) blur = { n: 7, span: 0.07 };
     let sc; const n = blur && blur.n > 1 ? blur.n : 1;
