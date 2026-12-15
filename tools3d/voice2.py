@@ -15,6 +15,7 @@ VOICES = {"HERO": "TX3LPaxmHKxFdv7VOQHJ",   # Liam: young, energetic
           "DOC": "N2lVS1w4EtoT3dr4eOWO",    # Callum: husky, villain
           "NARR": "nPczCjzI2devNBz1zQrb"}   # Brian
 MODEL = "eleven_v3"
+# optional per-episode override: EP/text/voices.json {"HERO": "<voice id>", ..., "_stability": 0.5}
 SR = 44100
 
 def synth(text, voice, raw, align, stability=0.5):
@@ -84,6 +85,7 @@ if __name__ == "__main__":
     ep = sys.argv[1]
     nur = {int(v) for v in sys.argv[sys.argv.index("--nur") + 1].split(",")} if "--nur" in sys.argv else set()
     os.makedirs(f"{ep}/work", exist_ok=True); os.makedirs(f"{ep}/assets", exist_ok=True)
+    if os.path.exists(f"{ep}/text/voices.json"): VOICES.update(json.load(open(f"{ep}/text/voices.json")))
     L = []
     for line in open(f"{ep}/text/lines.txt", encoding="utf-8"):
         if not line.strip() or line.startswith("#"): continue
@@ -94,7 +96,7 @@ if __name__ == "__main__":
         raw, align = f"{ep}/work/line_{n:02d}.mp3", f"{ep}/work/line_{n:02d}.json"
         if not os.path.exists(raw) or n in nur:
             print(f"Zeile {n} ({spk}): {text}")
-            synth(text, VOICES[spk], raw, align)
+            synth(text, VOICES[spk], raw, align, VOICES.get("_stability", 0.5))
         x = decode(raw); ws = words_of(json.load(open(align)))
         y, remap = tighten_line(x, ws)
         y = y / max(1e-6, np.abs(y).max()) * 0.89

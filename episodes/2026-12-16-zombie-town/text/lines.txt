@@ -1,6 +1,6 @@
 # SPEAKER | pause after (s) | text   (tags in [brackets] are ElevenLabs v3 delivery cues, not spoken)
-HERO | 0.15 | [whispers] In this town... everyone is a zombie.
-HERO | 1.1 | [scared] Except me.
+HERO | 0.15 | [shouting] IN THIS TOWN, everyone is a ZOMBIE!
+HERO | 1.1 | [excited] Except me!
 HERO | 0.3 | [excited] And they don't bite. They DANCE!
 HERO | 0.2 | [angry] It all started with him.
 DOC | 0.3 | [evil laugh] Hold still! One little shot, and you dance forever!
