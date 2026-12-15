@@ -317,7 +317,7 @@ const hh = (ch, dy = 0) => () => ch.headWorld().add(V3(0, dy - 0.12, 0));
 const body = (ch, dy = 1.1) => () => ch.root.position.clone().add(V3(0, dy * ch.o.scale, 0));
 const hand = (ch, s = 1) => () => ch.handWorld(s);
 const SH = [
-  rw(0.0, "town", V3(0, 34, -58), V3(-3, 4.5, -88), V3(0, 4, -125), V3(0, 13, -138), { fov: 42 }),
+  sh(0.0, "town", hh(giant, -6), 0.0, 30, -6.5, { dd: -3, fov: 50, punch: 0.25 }),   // hook: the monster from frame 1
   sh(T.zombie - 0.72, "town", V3(0, 11, -138), 0.28, 36, -8.8, { dd: -5, dyaw: -0.12, fov: 40 }),
   sh(T.zombie, "town", hh(giant, -1), -0.15, 34, -7, { dd: -4, whip: 1, fov: 34 }),
   sh(T.except, "town", hh(hero), 0.1, 2.2, 0.08, { dd: -0.7, whip: -1, fov: 36 }),
@@ -402,12 +402,12 @@ function look(t) {
   if (t >= T.neighbors && t < T.but) { L.tint = "#2a3a6a"; L.tintA = 0.3; L.vig = 0.6; }
   if (t >= 22.73 && t < T.imp - 0.05) { L.warp = 22.76; L.tint = "#ffb52e"; L.tintA = 0.14; L.lines = 0.85; }
   if (t >= T.flip + 0.3 && t < T.flip + 0.62) { L.warp = T.flip + 0.3; L.lines = 0.9; L.tint = "#ffb52e"; L.tintA = 0.12; }
-  let fl = Math.max(F(t, T.zombie, 0.15, 0.6), F(t, T.DANCE, 0.2), F(t, 7.62, 0.12, 0.9), F(t, 8.3, 0.1, 0.7), F(t, T.shot + 0.02, 0.2, 0.8), F(t, 22.73, 0.22), F(t, T.strongest + 0.45, 0.2, 0.7),
+  let fl = Math.max(F(t, 0, 0.2, 0.9), F(t, T.zombie, 0.15, 0.6), F(t, T.DANCE, 0.2), F(t, 7.62, 0.12, 0.9), F(t, 8.3, 0.1, 0.7), F(t, T.shot + 0.02, 0.2, 0.8), F(t, 22.73, 0.22), F(t, T.strongest + 0.45, 0.2, 0.7),
     F(t, DROP, 0.25), F(t, T.flip + 0.3, 0.15, 0.6), F(t, T.BACK, 0.2), F(t, T.nobody + 0.25, 0.2, 0.7), F(t, IMPACT, 0.6), F(t, T.human, 0.35, 0.8), F(t, T.army, 0.15, 0.5));
   if (fl) { L.flash = fl; L.flashColor = t > 7.5 && t < 9 ? "#d8ffc0" : t >= T.shot && t < T.shot + 0.3 ? "#b6ff7a" : t >= IMPACT && t < IMPACT + 1 ? "#fff3c0" : t >= T.human && t < T.human + 0.5 ? "#ffe27a" : "#ffffff"; }
   const ln = Math.max(F(t, T.DANCE, 0.8, 0.8), F(t, T.but, 1.0, 0.7), F(t, T.strongest + 0.4, 0.9, 0.8), F(t, DROP, 1.2, 0.9), F(t, T.BACK, 0.7, 0.8), F(t, T.nobody + 0.25, 0.6, 0.6), F(t, IMPACT, 1.0, 1), F(t, T.human, 0.9, 0.7));
   L.lines = Math.max(L.lines || 0, ln);
-  L.shake = Math.max(F(t, 22.73, 0.35, 0.12), F(t, T.army - 0.1, 1.2, 0.18), F(t, IMPACT, 1.0, 0.5), F(t, DROP, 0.4, 0.12), F(t, T.strongest + 0.4, 0.4, 0.12), F(t, 4.92, 0.3, 0.25));
+  L.shake = Math.max(F(t, 0, 0.5, 0.3), F(t, 22.73, 0.35, 0.12), F(t, T.army - 0.1, 1.2, 0.18), F(t, IMPACT, 1.0, 0.5), F(t, DROP, 0.4, 0.12), F(t, T.strongest + 0.4, 0.4, 0.12), F(t, 4.92, 0.3, 0.25));
   if (t >= T.well) { L.tint = "#1a1030"; L.tintA = 0.35; L.vig = 0.75; }
   return L;
 }

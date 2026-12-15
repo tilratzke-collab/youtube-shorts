@@ -77,6 +77,7 @@ for word, nth, g in [("zombie", 1, 0.35), ("except", 1, 0.3), ("still", 1, 0.3),
                      ("because", 1, 0.3), ("and", 3, 0.3), ("let's", 1, 0.35), ("they", 3, 0.3), ("i", 2, 0.4), ("i", 3, 0.35), ("so", 1, 0.3), ("even", 3, 0.3)]:
     T.put(whoosh(0.45), w(word, nth) - 0.25, g)
 T.put(groan(1.4, 80, 1), 0.0, 0.18)
+T.put(MU.boom(1.2), 0.0, 0.7); T.put(MU.crash(1.4), 0.0, 0.35)                        # hook hit on frame 1
 T.put(MU.crash(1.6), BRK_AT, 0.55); T.put(roar(1.0, 5, 8), BRK_AT + 0.05, 0.3); T.put(whoosh(0.45), BRK_AT + 0.25, 0.35)   # wild solo
 T.put(boing(0.45), S(4.0), 0.5); T.put(thud(), S(4.92), 0.7)                                    # giant's head pops off and lands
 T.put(groan(1.0, 70, 4), w("and") - 0.1, 0.5)                                            # "they don't bite" lurch

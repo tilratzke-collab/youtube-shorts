@@ -1,110 +1,110 @@
 [
  {
   "spk": "HERO",
-  "start": 0.22,
-  "end": 2.7,
-  "text": "[whispers] In this town... everyone is a zombie."
+  "start": 0.1,
+  "end": 2.97,
+  "text": "[shouting] IN THIS TOWN, everyone is a ZOMBIE!"
  },
  {
   "spk": "HERO",
-  "start": 2.82,
-  "end": 3.76,
-  "text": "[scared] Except me."
+  "start": 3.07,
+  "end": 4.09,
+  "text": "[excited] Except me!"
  },
  {
   "spk": "HERO",
   "start": 6.02,
-  "end": 8.08,
+  "end": 8.37,
   "text": "[excited] And they don't bite. They DANCE!"
  },
  {
   "spk": "HERO",
-  "start": 8.45,
-  "end": 9.89,
+  "start": 8.47,
+  "end": 10.3,
   "text": "[angry] It all started with him."
  },
  {
   "spk": "DOC",
   "start": 10.54,
-  "end": 13.8,
+  "end": 16.06,
   "text": "[evil laugh] Hold still! One little shot, and you dance forever!"
  },
  {
   "spk": "HERO",
   "start": 17.28,
-  "end": 20.7,
+  "end": 21.22,
   "text": "[sad] He got my neighbors. My teacher. Even my mom."
  },
  {
   "spk": "HERO",
   "start": 21.46,
-  "end": 24.2,
+  "end": 24.34,
   "text": "[shouting] But when he came for me... I fought back!"
  },
  {
   "spk": "DOC",
   "start": 24.48,
-  "end": 26.48,
+  "end": 26.96,
   "text": "[shocked] Impossible! Why won't it work?!"
  },
  {
   "spk": "HERO",
   "start": 27.1,
-  "end": 31.22,
+  "end": 31.1,
   "text": "[proud] Because I'm the strongest guy in town. And I've got the antidote."
  },
  {
   "spk": "DOC",
-  "start": 31.34,
-  "end": 34.16,
+  "start": 31.29,
+  "end": 35.04,
   "text": "[furious] Then dance, boy! Against my whole army!"
  },
  {
   "spk": "HERO",
   "start": 35.23,
-  "end": 38.99,
+  "end": 38.83,
   "text": "[nervous] A thousand zombies. One of me. [determined] Let's dance."
  },
  {
   "spk": "HERO",
   "start": 39.32,
-  "end": 44.4,
+  "end": 44.69,
   "text": "[excited] They moonwalked. I backflipped. They did the worm. I did it BACKWARDS."
  },
  {
   "spk": "DOC",
   "start": 44.88,
-  "end": 46.52,
+  "end": 47.92,
   "text": "[laughs] Nobody beats my moves!"
  },
  {
   "spk": "HERO",
   "start": 48.06,
-  "end": 50.78,
+  "end": 51.23,
   "text": "[shouting] So I dropped the antidote... right on the beat!"
  },
  {
   "spk": "HERO",
   "start": 51.92,
-  "end": 55.0,
+  "end": 55.18,
   "text": "[amazed] They stopped. They blinked. They were human again!"
  },
  {
   "spk": "HERO",
   "start": 55.37,
-  "end": 57.41,
+  "end": 57.71,
   "text": "[laughing] Even Mom. Even the Doctor!"
  },
  {
   "spk": "HERO",
   "start": 57.9,
-  "end": 61.25,
+  "end": 61.03,
   "text": "[warm] Now everyone in this town dances... because they want to."
  },
  {
   "spk": "HERO",
-  "start": 61.37,
-  "end": 63.05,
+  "start": 61.32,
+  "end": 63.07,
   "text": "[whispers] Well... almost everyone."
  }
 ]
