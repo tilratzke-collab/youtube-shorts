@@ -2,139 +2,139 @@
  {
   "spk": "HERO",
   "start": 0.25,
-  "end": 2.08,
-  "text": "[ex=1.0] In this town!!! Everyone is looksmaxxing."
+  "end": 2.69,
+  "text": "[ex=1.6] In this town!!! Everyone is looksmaxxing."
  },
  {
   "spk": "HERO",
-  "start": 3.78,
-  "end": 4.83,
-  "text": "[ex=0.9] Except... me!"
+  "start": 4.39,
+  "end": 5.72,
+  "text": "[ex=1.5] Except... ME!"
  },
  {
   "spk": "HERO",
-  "start": 5.13,
-  "end": 7.27,
-  "text": "[ex=0.6] Nobody talks here. They just do this."
+  "start": 6.02,
+  "end": 7.58,
+  "text": "[ex=1.2] Nobody talks here. They just do this."
  },
  {
   "spk": "HERO",
-  "start": 8.87,
-  "end": 9.67,
-  "text": "[ex=0.6] My mom?"
+  "start": 9.18,
+  "end": 10.06,
+  "text": "[ex=1.2] My mom?"
  },
  {
   "spk": "HERO",
-  "start": 9.87,
-  "end": 10.43,
-  "text": "[ex=0.7] Mewing."
+  "start": 10.26,
+  "end": 11.07,
+  "text": "[ex=1.3] Mewing!"
  },
  {
   "spk": "HERO",
-  "start": 10.93,
-  "end": 11.59,
-  "text": "[ex=0.6] My teacher?"
- },
- {
-  "spk": "HERO",
-  "start": 11.79,
+  "start": 11.57,
   "end": 12.38,
-  "text": "[ex=0.7] Mewing."
+  "text": "[ex=1.2] My teacher?"
  },
  {
   "spk": "HERO",
-  "start": 12.88,
-  "end": 13.91,
-  "text": "[ex=0.8] Even the mailman!"
+  "start": 12.58,
+  "end": 13.27,
+  "text": "[ex=1.1] Mewing!"
  },
  {
   "spk": "HERO",
-  "start": 15.31,
-  "end": 17.79,
-  "text": "[ex=0.6] They mew at breakfast. They mew in their sleep."
+  "start": 13.77,
+  "end": 15.07,
+  "text": "[ex=1.4] Even... the MAILMAN!"
  },
  {
   "spk": "HERO",
-  "start": 18.09,
-  "end": 19.86,
-  "text": "[ex=0.6] It all started with the Jawline Coach."
+  "start": 16.47,
+  "end": 19.52,
+  "text": "[ex=1.2] They mew at breakfast! They mew in their SLEEP!"
+ },
+ {
+  "spk": "HERO",
+  "start": 19.82,
+  "end": 21.68,
+  "text": "[ex=1.2] It all started with the Jawline Coach."
  },
  {
   "spk": "COACH",
-  "start": 20.16,
-  "end": 22.29,
-  "text": "[ex=0.8] Chin up! Tongue on the roof! Never smile!"
+  "start": 21.98,
+  "end": 23.91,
+  "text": "[ex=1.4] Chin up! Tongue on the roof! Never smile!"
  },
  {
   "spk": "HERO",
-  "start": 22.64,
-  "end": 24.1,
-  "text": "[ex=0.6] And the whole town listened."
+  "start": 24.26,
+  "end": 25.57,
+  "text": "[ex=0.9] And the whole town listened."
  },
  {
   "spk": "COACH",
-  "start": 25.7,
-  "end": 27.4,
-  "text": "[ex=0.8] You! Why aren't you mewing?"
+  "start": 27.17,
+  "end": 28.62,
+  "text": "[ex=1.4] You! Why aren't you mewing?"
  },
  {
   "spk": "HERO",
-  "start": 27.7,
-  "end": 29.07,
-  "text": "[ex=0.6] Because I'm eating a sandwich."
+  "start": 28.92,
+  "end": 30.19,
+  "text": "[ex=1.2] Because I'm eating a sandwich?!"
  },
  {
   "spk": "COACH",
-  "start": 29.42,
-  "end": 31.34,
-  "text": "[ex=0.85] A sandwich? You'll ruin your jawline!"
+  "start": 30.54,
+  "end": 32.74,
+  "text": "[ex=1.45] A sandwich? You'll ruin your jawline!"
  },
  {
   "spk": "HERO",
-  "start": 31.74,
-  "end": 34.06,
-  "text": "[ex=0.6] So he challenged me. A mog-off."
+  "start": 33.14,
+  "end": 35.31,
+  "text": "[ex=1.0] So he challenged me. A mog-off."
  },
  {
   "spk": "HERO",
-  "start": 34.36,
-  "end": 35.25,
-  "text": "[ex=0.7] In front of everyone."
+  "start": 35.61,
+  "end": 37.01,
+  "text": "[ex=1.3] In front of everyone."
  },
  {
   "spk": "HERO",
-  "start": 36.75,
-  "end": 38.94,
-  "text": "[ex=0.7] He mewed so hard, his chin got bigger."
+  "start": 38.51,
+  "end": 40.59,
+  "text": "[ex=1.1] He mewed so hard, his chin got bigger!"
  },
  {
   "spk": "HERO",
-  "start": 39.39,
-  "end": 40.52,
-  "text": "[ex=0.75] And I just smiled."
+  "start": 41.04,
+  "end": 41.96,
+  "text": "[ex=0.95] And I just smiled."
  },
  {
   "spk": "HERO",
-  "start": 41.22,
-  "end": 43.85,
-  "text": "[ex=0.65] Then something weird happened. They smiled back!"
+  "start": 42.66,
+  "end": 45.57,
+  "text": "[ex=1.1] Then something weird happened. They smiled back!"
  },
  {
   "spk": "COACH",
-  "start": 44.2,
-  "end": 45.8,
-  "text": "[ex=1.1] No! Tongue up! Tongue up!"
+  "start": 45.92,
+  "end": 47.62,
+  "text": "[ex=1.6] No! Tongue up! Tongue up!"
  },
  {
   "spk": "HERO",
-  "start": 46.15,
-  "end": 48.51,
-  "text": "[ex=0.75] Too late. Now everyone in this town smiles."
+  "start": 47.97,
+  "end": 51.54,
+  "text": "[ex=1.35] Too late. Now everyone in this town smiles."
  },
  {
   "spk": "HERO",
-  "start": 48.96,
-  "end": 50.52,
-  "text": "[ex=0.65] Well... almost everyone."
+  "start": 51.99,
+  "end": 53.33,
+  "text": "[ex=1.25] Well... almost everyone."
  }
 ]

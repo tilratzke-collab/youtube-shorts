@@ -8,7 +8,7 @@ const nrm = (s) => s.toLowerCase().replace(/[^a-z0-9']/g, "");
 function wt(w, nth = 1) { let k = 0; for (const x of WORDS) if (nrm(x[0]) === nrm(w) && ++k === nth) return x[1]; throw new Error("word not found: " + w + " #" + nth); }
 function we(w, nth = 1) { let k = 0; for (const x of WORDS) if (nrm(x[0]) === nrm(w) && ++k === nth) return x[2]; throw new Error("word not found: " + w + " #" + nth); }
 const { THREE, V3, seg, eio, eout, ein, eback, clamp, lerp } = B;
-const DUR = 54.0, PI = Math.PI;
+const DUR = 57.0, PI = Math.PI;
 const { renderer, cam } = B.createStage("world-canvas", { exposure: 1.0, tone: "neutral" });
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const { scene, H } = buildSet();
