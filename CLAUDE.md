@@ -23,7 +23,7 @@ Skripte, Bildtexte, Beschreibungen und der Abschlussbericht sind auf Deutsch.
 5. **Keine Rückfragen.** Geplante Läufe hat niemand im Blick. Wenn ein Schritt nicht geht: dort aufhören, das Fertige committen, im Abschlussbericht erklären, was fehlt.
 6. Commits gehen **direkt auf `main`** dieses Repos (für die Automatik so gewollt). Kein Force-Push auf `main`. Videodateien nie auf `main` committen (`episodes/*/out/` ist ignoriert): Videos gehen nur über `tools/publish.sh` auf den eigenen Branch `videos`.
 
-## Wochenlauf Schritt für Schritt
+## Wochenlauf Schritt für Schritt (läuft inzwischen täglich)
 
 0. **Setup** (1-3 min): `bash tools/setup.sh && source tools/env.sh`. Hugging Face (Stimme, Whisper) braucht die Hosts `huggingface.co` und `us.aws.cdn.hf.co`, beide in der Umgebung freigegeben.
 1. **Thema:** der erste offene Eintrag in `themen.md`, sofern es ihn unter `episodes/` noch nicht gibt. Liste leer: einen neuen wahren, absurden Fall suchen (Gerichtsurteile, Behördenpossen, kuriose Gesetze, Pannen mit gutem Ausgang; keine echten Opfer, Kinder oder Unglücke als Pointe) und eintragen. Am Ende in `themen.md` abhaken.
@@ -44,7 +44,7 @@ Skripte, Bildtexte, Beschreibungen und der Abschlussbericht sind auf Deutsch.
 8. **Bauen:** `bash tools/build.sh EP` → `EP/out/<ordner>.mp4`. Anforderungen: 1080×1920, ≤ 59 s. Danach `python tools/check.py EP/out/mix.wav EP/text/display.txt`: muss mindestens so viele Wörter erkennen wie auf der reinen Stimme (sonst sind die Effekte zu laut). Zum Schluss eine Kontaktbogen-Prüfung: ca. 16 Bilder aus dem fertigen Video ziehen (`ffmpeg -ss T -i … -frames:v 1`) und ansehen.
 9. **Verpackung** (Skills `yt-package`, `yt-seo`): Titel ≤ 60 Zeichen (besser ≤ 45), nicht gleich dem Cover-Text; mit `python3 .claude/skills/yt-package/title.py --title "..." --thumb "..."` prüfen (englisch geprägt: nur Länge/Dopplung zählen). Beschreibung: 2 Sätze Inhalt, „Nach einem wahren Fall, Dialoge nachgespielt.“, `Quellen:` mit 1-2 Links, 3 Hashtags. 8-12 Tags. Kategorie `ENTERTAINMENT` (reine Erklärvideos: `SCIENCE_TECHNOLOGY` oder `EDUCATION`). `EP/meta.json` schreiben (Felder wie in der Beispielepisode) und `EP/script.md` (Stimmen, Beats-Tabelle, Faktencheck mit ✓/⚠ und Links).
 10. **Öffentliche Video-URL:** `bash tools/publish.sh EP` (legt das Video auf den Branch `videos`, letzte Zeile = dauerhafte raw-URL über den Commit-SHA; Releases sind aus Claude-Sitzungen nicht erlaubt). Als `video_url` in meta.json eintragen. Metricool kopiert das Video beim Anlegen auf seinen eigenen Server.
-11. **Metricool-Entwurf:** Brand per `getBrandSettings` (die Brand mit verbundenem YouTube-Kanal; Zeitzone von dort). Termin: nächster Donnerstag 17:30 Ortszeit (oder der beste Slot aus `getBestTimeToPostByNetwork` für youtube an Donnerstag/Freitag), nie in der Vergangenheit. `createScheduledPost` mit
+11. **Metricool-Entwurf:** Brand per `getBrandSettings` (die Brand mit verbundenem YouTube-Kanal; Zeitzone von dort). Termin: morgen 17:30 Ortszeit (Lauf ist täglich); ist dort schon ein Entwurf oder Post (`getScheduledPosts`), der nächste freie Tag 17:30. Nie in der Vergangenheit. `createScheduledPost` mit
     ```json
     {"draft": true, "autoPublish": true, "providers": [{"network": "youtube"}],
      "publicationDate": {"dateTime": "JJJJ-MM-TTTHH:MM:SS", "timezone": "<aus getBrandSettings>"},
