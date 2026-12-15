@@ -64,7 +64,8 @@ for sec in [(0, TS["started"] - 0.05, "groove"), (TS["started"] - 0.05, 9.57, "b
             (IMPACT, TS["well"] - 0.1, "happy"), (TS["well"], T.dur, "outro")]:
     M.section(*sec)
 mus = M.render(voice=voice, duck=0.8, master=0.48)
-T.put(mus, 0, 1.0)
+g = np.ones(len(mus)); n0, n1 = int(0.2 * SR), int(3.6 * SR); g[n0:n1] = 0.4; g[n1:n1 + int(0.3 * SR)] = np.linspace(0.4, 1, int(0.3 * SR))   # whispered hook stays clear
+T.put(mus * g, 0, 1.0)
 
 # ---------------------------------------------------------------- effects
 cuts = []  # whooshes on the whip cuts are added generously
