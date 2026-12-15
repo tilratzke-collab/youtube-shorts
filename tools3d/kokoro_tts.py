@@ -74,6 +74,7 @@ if __name__ == "__main__":
     ep = sys.argv[1]
     nur = {int(v) for v in sys.argv[sys.argv.index("--nur") + 1].split(",")} if "--nur" in sys.argv else set()
     V = json.load(open(f"{ep}/text/voices.json"))
+    only_align = "--align-only" in sys.argv     # lines made elsewhere (e.g. chatterbox_tts.py): just add the word times
     os.makedirs(f"{ep}/work", exist_ok=True)
     n = 0
     for line in open(f"{ep}/text/lines.txt", encoding="utf-8"):
@@ -81,6 +82,12 @@ if __name__ == "__main__":
         n += 1
         spk, _, text = [p.strip() for p in line.split("|", 2)]
         raw, al = f"{ep}/work/line_{n:02d}.mp3", f"{ep}/work/line_{n:02d}.json"
+        if only_align:
+            if os.path.exists(raw) and not os.path.exists(al):
+                x16 = np.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "-i", raw, "-f", "f32le", "-ac", "1", "-ar", "16000", "-"],
+                                                   capture_output=True, check=True).stdout, np.float32)
+                json.dump(align(x16, re.sub(r"\[[^\]]*\]", "", text).strip()), open(al, "w")); print("Zeitstempel", n)
+            continue
         if os.path.exists(raw) and n not in nur: continue
         _, name, speed = V[spk].split(":")
         print(f"Zeile {n} ({spk}, {name}): {text}")

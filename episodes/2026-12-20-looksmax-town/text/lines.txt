@@ -1,24 +1,24 @@
-# SPEAKER | pause after (s) | text      (Kokoro voices, no tags; mewing breaks sit in the long pauses)
-HERO | 1.7 | In this town, everyone is looksmaxxing!
-HERO | 0.3 | Except me.
-HERO | 1.6 | Nobody talks here. They just do this.
-HERO | 0.2 | My mom?
-HERO | 0.5 | Mewing.
-HERO | 0.2 | My teacher?
-HERO | 0.5 | Mewing.
-HERO | 1.4 | Even the mailman!
-HERO | 0.3 | They mew at breakfast. They mew in their sleep.
-HERO | 0.3 | It all started with the Jawline Coach.
-COACH | 0.35 | Chin up! Tongue on the roof! Never smile!
-HERO | 1.6 | And the whole town listened.
-COACH | 0.3 | You! Why aren't you mewing?
-HERO | 0.35 | Because I'm eating a sandwich.
-COACH | 0.4 | A sandwich? You'll ruin your jawline!
-HERO | 0.3 | So he challenged me. A mog-off.
-HERO | 1.5 | In front of everyone.
-HERO | 0.45 | He mewed so hard, his chin got bigger.
-HERO | 0.7 | And I just smiled.
-HERO | 0.35 | Then something weird happened. They smiled back!
-COACH | 0.35 | No! Tongue up! Tongue up!
-HERO | 0.45 | Too late. Now everyone in this town smiles.
-HERO | 2.0 | Well... almost everyone.
+# SPEAKER | pause after (s) | [ex=emotion 0.25..1.2] text      (Chatterbox, built-in voice; mewing breaks sit in the long pauses)
+HERO | 1.7 | [ex=1.0] In this town!!! Everyone is looksmaxxing.
+HERO | 0.3 | [ex=0.9] Except... me!
+HERO | 1.6 | [ex=0.6] Nobody talks here. They just do this.
+HERO | 0.2 | [ex=0.6] My mom?
+HERO | 0.5 | [ex=0.7] Mewing.
+HERO | 0.2 | [ex=0.6] My teacher?
+HERO | 0.5 | [ex=0.7] Mewing.
+HERO | 1.4 | [ex=0.8] Even the mailman!
+HERO | 0.3 | [ex=0.6] They mew at breakfast. They mew in their sleep.
+HERO | 0.3 | [ex=0.6] It all started with the Jawline Coach.
+COACH | 0.35 | [ex=0.8] Chin up! Tongue on the roof! Never smile!
+HERO | 1.6 | [ex=0.6] And the whole town listened.
+COACH | 0.3 | [ex=0.8] You! Why aren't you mewing?
+HERO | 0.35 | [ex=0.6] Because I'm eating a sandwich.
+COACH | 0.4 | [ex=0.85] A sandwich? You'll ruin your jawline!
+HERO | 0.3 | [ex=0.6] So he challenged me. A mog-off.
+HERO | 1.5 | [ex=0.7] In front of everyone.
+HERO | 0.45 | [ex=0.7] He mewed so hard, his chin got bigger.
+HERO | 0.7 | [ex=0.75] And I just smiled.
+HERO | 0.35 | [ex=0.65] Then something weird happened. They smiled back!
+COACH | 0.35 | [ex=1.1] No! Tongue up! Tongue up!
+HERO | 0.45 | [ex=0.75] Too late. Now everyone in this town smiles.
+HERO | 2.0 | [ex=0.65] Well... almost everyone.

@@ -49,8 +49,14 @@ export class Looker {
   constructor(scene, o = {}) {
     const ch = (this.ch = new B.BlockChar(scene, o));
     this.root = ch.root; this.head = ch.head; this.body = ch.body; this.o = ch.o;
+    ch.face.material = toon("#ffffff", { map: ch.face.material.map });          // face shades with the head under the warm light
     this.jaw = mesh(roundedBox(0.5, 0.2, 0.44, 0.07), toon(o.skin || B.SKINS[0], {}), ch.head, 0, 0.0, 0.07); ch.skinMats.push(this.jaw.material);
     this.setJaw(o.jaw ?? 0);
+    if (o.hoodie) {   // hood behind the neck, drawstrings, front pocket
+      const hc = o.shirt; mesh(roundedBox(0.66, 0.3, 0.26, 0.1), hc, ch.body, 0, 0.82, -0.2);
+      for (const sx of [-1, 1]) box(ch.body, 0.03, 0.3, 0.02, "#f4f4f4", sx * 0.09, 0.62, 0.215);
+      mesh(roundedBox(0.46, 0.2, 0.03, 0.02), hc, ch.body, 0, 0.2, 0.21).material.color.multiplyScalar(0.85);
+    }
     const hand = ch.arms[1].userData.hand;
     this.finger = mesh(roundedBox(0.08, 0.24, 0.08, 0.035), toon(o.skin || B.SKINS[0], {}), hand, 0, 0.06, 0); ch.skinMats.push(this.finger.material);
     this.finger.geometry.translate(0, 0.12, 0); this.finger.visible = false;
@@ -90,11 +96,27 @@ export function mailbag(color = "#a8743a") { const g = new THREE.Group(); box(g,
 // ---------------------------------------------------------------- set
 export function buildSet() {
   const scene = new THREE.Scene();
-  B.skyAndLight(scene, { top: "#2f86ee", mid: "#86ccff", bottom: "#e6f6ff", fog: "#d6efff", fogNear: 70, fogFar: 340, sun: 2.4 });
+  // golden hour: warm low sun with real shadows (the shadow box follows the action: H.aim(x, z))
+  scene.add(new THREE.Mesh(new THREE.SphereGeometry(600, 32, 16), new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false, fog: false, uniforms: { sun: { value: V3(-0.55, 0.22, 0.8).normalize() } },
+    vertexShader: "varying vec3 p; void main(){ p = normalize(position); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }",
+    fragmentShader: `uniform vec3 sun; varying vec3 p; void main(){ float h = p.y;
+      vec3 top = vec3(0.24,0.47,0.84), mid = vec3(0.62,0.74,0.92), hor = vec3(1.0,0.80,0.58);
+      vec3 c = h > 0.12 ? mix(mid, top, smoothstep(0.12, 0.7, h)) : mix(hor, mid, smoothstep(-0.02, 0.12, h));
+      float d = max(dot(p, sun), 0.0); c += vec3(1.0,0.72,0.4) * (pow(d, 8.0) * 0.35 + pow(d, 60.0) * 0.6);
+      gl_FragColor = vec4(pow(c, vec3(2.2)), 1.0); }`,
+  })));
+  scene.fog = new THREE.Fog("#f0d2b0", 80, 360);
+  scene.add(new THREE.HemisphereLight("#ffe9d0", "#6f7d55", 1.05));
+  const sun = new THREE.DirectionalLight("#ffc98a", 3.1); scene.add(sun); scene.add(sun.target);
+  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
+  Object.assign(sun.shadow.camera, { left: -22, right: 22, top: 22, bottom: -22, near: 1, far: 160 }); sun.shadow.camera.updateProjectionMatrix();
+  const fill = new THREE.DirectionalLight("#9cc4ff", 0.55); fill.position.set(40, 30, -50); scene.add(fill);
+  const SUN_DIR = V3(-0.55, 0.42, 0.72).normalize().multiplyScalar(70);
   const cl = B.clouds(scene, { n: 22, seed: 4 });
   B.ground(scene, "#7ccc5c", 1400);
   const T = B.town(scene, { length: 110, z0: 40, halfWidth: 8, seed: 33 });
-  const H = { town: T, clouds: cl };
+  const H = { town: T, clouds: cl, sun, aim(x, z) { sun.target.position.set(x, 0, z); sun.position.set(x + SUN_DIR.x, SUN_DIR.y, z + SUN_DIR.z); } };
   // plaza
   const cob = B.TEX.cobble(); cob.repeat.set(16, 12);
   B.flat(scene, new THREE.PlaneGeometry(96, 70), new THREE.MeshToonMaterial({ map: cob }), 0, 0.012, -100);
@@ -136,8 +158,12 @@ export function buildSet() {
     const z = -80 - s * 8, span = 70, n = 30;
     for (let k = 0; k <= n; k++) { const u = k / n, f = mesh(new THREE.ConeGeometry(0.4, 0.8, 3), cols[(k + s) % cols.length], scene, -span / 2 + span * u, 11 - Math.sin(u * P) * 2.2, z); f.rotation.x = P; H.flags.push([f, k + s]); }
   }
+  scene.traverse((o) => { if (o.isMesh && !(o.material && o.material.isShaderMaterial) && !(o.material && o.material.isMeshBasicMaterial)) { o.castShadow = true; o.receiveShadow = true; } });
+  H.aim(0, -100);
   return { scene, H };
 }
+/** cast/receive shadows on everything added later (characters, crowd) */
+export function shadows(scene) { scene.traverse((o) => { if ((o.isMesh || o.isInstancedMesh) && !(o.material && (o.material.isShaderMaterial || o.material.isMeshBasicMaterial || o.material.isSpriteMaterial))) { o.castShadow = true; o.receiveShadow = true; } }); }
 
 // ---------------------------------------------------------------- instanced crowd
 const SHIRTS = ["#ff5f6d", "#3fa7ff", "#ffd23f", "#58d68d", "#b388ff", "#ff9f43", "#ffffff", "#5a6b8a", "#ff7aa8", "#2b2b2b"];

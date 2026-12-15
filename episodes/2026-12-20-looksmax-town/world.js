@@ -1,7 +1,7 @@
 // Looksmaxx Town – one ~53 s Short. Pure function of t. Everyone mews (finger to lips, trace the jaw, chin up)
 // whenever the looksmaxxers are mentioned; the mewing music sits in those beats (sfx.py).
 import * as B from "./lib/blockworld.js";
-import { buildSet, Looker, Crowd, sandwich, whistle, mailbag } from "./lib/looks.js";
+import { buildSet, Looker, Crowd, sandwich, whistle, mailbag, shadows } from "./lib/looks.js";
 import { run2, sh, rw } from "./lib/fx.js";
 import { WORDS } from "./lib/words.js";
 const nrm = (s) => s.toLowerCase().replace(/[^a-z0-9']/g, "");
@@ -10,6 +10,7 @@ function we(w, nth = 1) { let k = 0; for (const x of WORDS) if (nrm(x[0]) === nr
 const { THREE, V3, seg, eio, eout, ein, eback, clamp, lerp } = B;
 const DUR = 53.0, PI = Math.PI;
 const { renderer, cam } = B.createStage("world-canvas", { exposure: 1.0, tone: "neutral" });
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const { scene, H } = buildSet();
 const S = { town: scene };
 
@@ -38,7 +39,7 @@ const OFF = V3(0, -60, 0);
 
 // ---------------------------------------------------------------- cast (own designs)
 const L = (o) => new Looker(scene, o);
-const hero = L({ skin: "#f2c09a", shirt: "#ff9f43", pants: "#2b3550", hair: "spiky", hairColor: "#3a2414", jaw: 0, scale: 1.05 });
+const hero = L({ skin: "#f2c09a", shirt: "#e9eef8", pants: "#1f2a44", shoes: "#c98a3a", hair: "spiky", hairColor: "#5a3418", jaw: 0, scale: 1.05, hoodie: true });
 hero.hold("sandwich", sandwich(), -1);
 const coach = L({ skin: "#e0a47a", shirt: "#151515", pants: "#c2453a", shoes: "#ffffff", hair: "short", hairColor: "#141010", jaw: 1.4, scale: 1.25, emblem: "M", emblemColor: "#ffd23f" });
 B.box(coach.head, 0.7, 0.1, 0.64, "#ff3d6e", 0, 0.52, 0);                          // headband
@@ -54,7 +55,7 @@ const kid = L({ skin: "#f2c09a", shirt: "#b388ff", pants: "#262a40", hair: "spik
 const sleeper = L({ skin: "#d39b6e", shirt: "#e9e3d8", pants: "#5a6b8a", hair: "short", hairColor: "#2a1a10", jaw: 1.0 });
 const last = L({ skin: "#ffd9b8", shirt: "#8a6bd6", pants: "#2b2b3b", hair: "spiky", hairColor: "#d24a2a", jaw: 1.2, scale: 0.9 });
 const XS = [["#3fa7ff", "short"], ["#ffd23f", "bob"], ["#e8505b", "spiky"], ["#b388ff", "bun"], ["#58d68d", "short"], ["#ff5f6d", "long"]];
-const X = XS.map((s, i) => L({ skin: B.SKINS[(i * 2) % 5], shirt: s[0], pants: "#2b3550", hair: s[1], hairColor: ["#2a1a10", "#7a3e1f", "#d9a441", "#141010"][i % 4], jaw: 1.0 + (i % 3) * 0.15 }));
+const X = XS.map((s, i) => L({ hoodie: i % 2 === 0, skin: B.SKINS[(i * 2) % 5], shirt: s[0], pants: "#2b3550", hair: s[1], hairColor: ["#2a1a10", "#7a3e1f", "#d9a441", "#141010"][i % 4], jaw: 1.0 + (i % 3) * 0.15 }));
 const ALL = [hero, coach, mom, teacher, mailman, nb1, nb2, dad, kid, sleeper, last, ...X];
 
 // ---------------------------------------------------------------- crowd in the plaza
@@ -64,6 +65,7 @@ const crowd = new Crowd(scene, CN, (i, r) => {
   for (;;) { x = -30 + r() * 60; z = -114 + r() * 26.5; if (Math.hypot(x - HERO_P.x, z - HERO_P.z) > 3 && !XP.some((p) => Math.hypot(p.x - x, p.z - z) < 1.1)) break; }
   return { x, z };
 }, 5);
+shadows(scene);
 const smileAt = (b) => SMILE0 + Math.abs(b.z - (-118)) * 0.035 + Math.abs(b.x) * 0.012;
 const angLerp = (a, b, u) => { let d = ((b - a) % (2 * PI) + 3 * PI) % (2 * PI) - PI; return a + d * u; };
 const lookYaw = (x, z, tx, tz) => Math.atan2(tx - x, tz - z);
@@ -97,6 +99,7 @@ const between = (t, a, b) => t >= a && t < b;
 
 function pose(t) {
   H.town.tick(t); if (H.clouds) H.clouds(t);
+  aimSun(t);
   for (const [f, k] of H.flags) f.rotation.z = Math.sin(t * 2.2 + k) * 0.2;
   crowd.update(t, crowdPose);
   for (const ch of ALL) hide(ch);
@@ -201,13 +204,23 @@ function pose(t) {
   conf(t, T.smiledBack + 0.05, V3(0, 6, -110), 10); conf2(t, T.now, V3(0, 8, -105), 14);
 }
 const walk = (t) => B.walkCycle(t, 1, 0.5);
+function aimSun(t) {
+  if (t < T.nobody || between(t, END_THIS + 1.0, T.mom) || between(t, T.started, T.well)) return H.aim(0, -104);
+  if (t < T.mom) return H.aim(-1, 16);
+  if (t < T.teacher) return H.aim(MOM.x, MOM.z);
+  if (t < T.even) return H.aim(TEACH.x, TEACH.z);
+  if (t < T.breakfast) return H.aim(MAIL.x, MAIL.z);
+  if (t < T.sleep) return H.aim(DAD.x, DAD.z);
+  if (t < T.started) return H.aim(SLEEP.x, SLEEP.z);
+  return H.aim(LAST.x, LAST.z);
+}
 
 // ---------------------------------------------------------------- camera
 const hh = (ch, dy = 0) => () => ch.headWorld().add(V3(0, dy - 0.12, 0));
 const chin = (ch) => () => ch.chinWorld();
 const body = (ch, dy = 1.1) => () => ch.root.position.clone().add(V3(0, dy * ch.o.scale, 0));
 const SH = [
-  sh(0.0, "town", V3(0, 2.2, -92), 0, 13, 1.4, { dd: -4.5, fov: 48, punch: 0.25 }),                              // hook: hero in front of the crowd
+  rw(0.0, "town", V3(0, 26, -60), V3(0, 6, -79), V3(0, 0, -104), () => hero.headWorld(), { fov: 50, punch: 0.2 }),   // hook: swoop over the whole mewing town down to the hero
   sh(0.95, "town", hh(hero), 0.12, 2.6, 0.15, { dd: -0.6, fov: 38 }),
   sh(END_LOOKS - 0.02, "town", hh(X[1]), 0.18, 2.7, 0.0, { whip: 1, dd: -0.3, fov: 36 }),                         // the mewing starts
   sh(END_LOOKS + 0.6, "town", hh(X[0]), -0.35, 2.6, 0.05, { dd: -0.2, fov: 36, dyaw: -0.2 }),
