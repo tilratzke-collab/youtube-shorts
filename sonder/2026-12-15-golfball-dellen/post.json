@@ -1,0 +1,29 @@
+{
+  "slug": "2026-12-15-golfball-dellen",
+  "status": "freigegeben",
+  "format": "sonderfolge-hyperframes-threejs",
+  "title": "Warum hat jeder Golfball Dellen?",
+  "description": "Ein Mann haut Dellen in seinen neuen Golfball und alle lachen ihn aus. Doch der verbeulte Ball fliegt fast doppelt so weit wie der glatte: Dellen machen die Luft am Ball unruhig, sie bleibt länger dran, und der bremsende Wirbel dahinter bleibt klein.\n\nGeschichte nachgespielt, Strömungsbild vereinfacht.\n\nQuellen:\nScientific American: https://www.scientificamerican.com/article/how-do-dimples-in-golf-ba/\nPenn State: https://www.psu.edu/news/research/story/probing-question-how-do-dimples-make-golf-balls-travel-farther\n\n#Golf #Physik #Wissen",
+  "tags": [
+    "Golfball",
+    "Golfball Dellen",
+    "Warum hat ein Golfball Dellen",
+    "Golf Physik",
+    "Aerodynamik",
+    "Luftwiderstand",
+    "Grenzschicht",
+    "Strömung",
+    "Physik erklärt",
+    "Wissen kurz erklärt"
+  ],
+  "category": "SCIENCE_TECHNOLOGY",
+  "duration_s": 30.0,
+  "voice": "ElevenLabs Brian (einmalig, vom Besitzer freigegeben)",
+  "video_url": "https://raw.githubusercontent.com/tilratzke-collab/youtube-shorts/91892b138cc599569a4073702bee1095fd696047/2026-12-15-golfball-dellen.mp4",
+  "metricool": {
+    "post_id": 468927454,
+    "draft": true,
+    "publicationDate": "2026-12-19T17:30:00 Europe/Berlin",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8899917&openWithPostUuid=-967761648819483016"
+  }
+}

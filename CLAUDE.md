@@ -9,6 +9,8 @@ nach Metricool. Freigeben oder einplanen tut der Besitzer dort selbst.
 
 Skripte, Bildtexte, Beschreibungen und der Abschlussbericht sind auf Deutsch.
 
+`sonder/` enthält Einzelvideos, die der Besitzer direkt bestellt hat (z. B. HyperFrames/Three.js mit ElevenLabs-Stimme). Sie sind **keine Vorlage** für den Wochenlauf: Dort gelten weiter die Regeln unten (nur Piper-Stimmen).
+
 ## Harte Regeln (immer, auch in geplanten Läufen)
 
 1. **Nie veröffentlichen.** Metricool-Posts nur mit `"draft": true`. Nicht direkt bei YouTube hochladen, keine Windsor-/YouTube-Upload-Tools, bestehende Posts in Metricool nicht ändern.

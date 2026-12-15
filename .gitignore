@@ -4,3 +4,6 @@ voices/
 episodes/*/out/
 __pycache__/
 *.pyc
+sonder/*/out/
+sonder/*/node_modules/
+.hyperframes/

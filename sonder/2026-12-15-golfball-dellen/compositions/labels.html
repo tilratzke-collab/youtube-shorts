@@ -1,0 +1,45 @@
+<template>
+<style>
+  #root { position: absolute; inset: 0; pointer-events: none; }
+  .lbl { position: absolute; left: 0; width: 1080px; text-align: center; overflow: visible; }
+  .in { display: inline-block; font-family: Inter, sans-serif; font-weight: 900; color: #111; background: #fff; border: 8px solid #111; border-radius: 999px; padding: 14px 44px; font-size: 64px; box-shadow: 0 10px 0 #111; }
+  .slam .in { background: #ffd84a; font-size: 70px; transform: rotate(-3deg); }
+  .chip .in { font-size: 34px; padding: 8px 26px; border-width: 5px; box-shadow: 0 6px 0 #111; background: #fff; color: #444; letter-spacing: 2px; }
+  .red .in { background: #ff4a3d; color: #fff; font-size: 72px; }
+  .left { text-align: left; padding-left: 130px; }
+  .right { text-align: right; padding-right: 192px; }
+  .pillsm .in { font-size: 54px; padding: 10px 34px; }
+</style>
+<div id="root" data-composition-id="labels" data-width="1080" data-height="1920">
+  <div class="lbl clip pill" id="lb-loch" data-start="6.4" data-duration="0.85" data-track-index="0" style="top:330px"><span class="in" id="lb-loch-in">LOCH 1</span></div>
+  <div class="lbl clip slam" id="lb-weit" data-start="13.3" data-duration="1.2" data-track-index="1" style="top:330px"><span class="in" id="lb-weit-in">≈ 2× SO WEIT</span></div>
+  <div class="lbl clip chip" id="lb-vereinf" data-start="14.5" data-duration="6.6" data-track-index="0" style="top:300px"><span class="in" id="lb-vereinf-in">VEREINFACHT</span></div>
+  <div class="lbl clip chip right" id="lb-vereinf2" data-start="21.1" data-duration="1.05" data-track-index="1" style="top:310px"><span class="in" id="lb-vereinf2-in">VEREINFACHT</span></div>
+  <div class="lbl clip red" id="lb-bremst" data-start="17.5" data-duration="0.65" data-track-index="0" style="top:420px"><span class="in" id="lb-bremst-in">BREMST!</span></div>
+  <div class="lbl clip pillsm left" id="lb-glatt" data-start="21.1" data-duration="1.05" data-track-index="1" style="top:300px"><span class="in" id="lb-glatt-in">GLATT</span></div>
+  <div class="lbl clip pillsm left" id="lb-dellen" data-start="21.1" data-duration="1.05" data-track-index="0" style="top:790px"><span class="in" id="lb-dellen-in">MIT DELLEN</span></div>
+  <div class="lbl clip slam" id="lb-zahl" data-start="23.8" data-duration="1.8" data-track-index="1" style="top:340px"><span class="in" id="lb-zahl-in">300–500 DELLEN</span></div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#lb-loch-in", {scale: 0.3, opacity: 0}, {scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2.6)"}, 6.4);
+  tl.to("#lb-loch-in", {scale: 0.85, opacity: 0, duration: 0.12, ease: "power2.in"}, 7.12);
+  tl.fromTo("#lb-weit-in", {scale: 0.3, opacity: 0}, {scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2.6)"}, 13.3);
+  tl.to("#lb-weit-in", {scale: 0.85, opacity: 0, duration: 0.12, ease: "power2.in"}, 14.37);
+  tl.fromTo("#lb-vereinf-in", {scale: 0.3, opacity: 0}, {scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2.6)"}, 14.5);
+  tl.to("#lb-vereinf-in", {scale: 0.85, opacity: 0, duration: 0.12, ease: "power2.in"}, 20.97);
+  tl.fromTo("#lb-vereinf2-in", {scale: 0.3, opacity: 0}, {scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2.6)"}, 21.1);
+  tl.to("#lb-vereinf2-in", {scale: 0.85, opacity: 0, duration: 0.12, ease: "power2.in"}, 22.02);
+  tl.fromTo("#lb-bremst-in", {scale: 0.3, opacity: 0}, {scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2.6)"}, 17.5);
+  tl.to("#lb-bremst-in", {scale: 0.85, opacity: 0, duration: 0.12, ease: "power2.in"}, 18.02);
+  tl.fromTo("#lb-glatt-in", {scale: 0.3, opacity: 0}, {scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2.6)"}, 21.1);
+  tl.to("#lb-glatt-in", {scale: 0.85, opacity: 0, duration: 0.12, ease: "power2.in"}, 22.02);
+  tl.fromTo("#lb-dellen-in", {scale: 0.3, opacity: 0}, {scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2.6)"}, 21.1);
+  tl.to("#lb-dellen-in", {scale: 0.85, opacity: 0, duration: 0.12, ease: "power2.in"}, 22.02);
+  tl.fromTo("#lb-zahl-in", {scale: 0.3, opacity: 0}, {scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2.6)"}, 23.8);
+  tl.to("#lb-zahl-in", {scale: 0.85, opacity: 0, duration: 0.12, ease: "power2.in"}, 25.47);
+  tl.to({}, {duration: 0.01}, 29.99);
+  window.__timelines["labels"] = tl;
+</script>
+</template>
