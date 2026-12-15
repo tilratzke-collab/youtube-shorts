@@ -3,6 +3,7 @@ import * as B from "./lib/blockworld.js";
 import { buildSet, cast, Horde, DANCE, beat, mixPose } from "./lib/zombie.js";
 import { run2, sh, rw, debris, gas, shockwave } from "./lib/fx.js";
 import { WORDS } from "./lib/words.js";
+import { ZombieMonster, MDANCE, monsterDance } from "./lib/monster.js";
 const nrm = (s) => s.toLowerCase().replace(/[^a-z0-9']/g, "");
 /** start time of the nth word that equals `w` exactly (case and punctuation ignored) */
 function wt(w, nth = 1) { let k = 0; for (const x of WORDS) if (nrm(x[0]) === nrm(w) && ++k === nth) return x[1]; throw new Error("word not found: " + w + " #" + nth); }
@@ -11,7 +12,9 @@ const DUR = 63.0, PI = Math.PI;
 const { renderer, cam } = B.createStage("world-canvas", { exposure: 1.0, tone: "neutral" });
 const { scene, H } = buildSet();
 const C = cast(scene);
-const { hero, doc, giant, mom, teacher, nb1, nb2, victim, last, extras: X } = C;
+const { hero, doc, giant: blockGiant, mom, teacher, nb1, nb2, victim, last, extras: X } = C;
+blockGiant.root.visible = false; blockGiant.root.position.set(0, -500, 0);
+const giant = new ZombieMonster(scene, { scale: 1.8, seed: 5 });   // the furry zombie cyclops (realistic look)
 const S = { town: scene };
 
 // ---------------------------------------------------------------- key times (from the voice)
@@ -116,15 +119,14 @@ function pose(t) {
   // ---------------- giant (plaza) – the weird dance, head pops off on the dance break
   show(giant);
   {
-    const st = bt % 16 < 8 ? DANCE.wobble(bt * 0.5) : bt % 16 < 12 ? DANCE.jelly(bt * 0.5) : DANCE.flail(bt * 0.5);
     const cured = t >= cureTime(GIANT) + 0.4;
     if (giant.isZombie === cured) giant.setZombie(!cured);
-    let p = cured ? DANCE.party(bt) : st;
-    if (t > hitTime(GIANT) && !cured) p = { ...DANCE.wobble(beat(hitTime(GIANT)) * 0.5), face: "zblink" };
-    put(giant, GIANT, 0, p);
+    let p = cured ? MDANCE.party(bt) : monsterDance(bt, 4);
+    if (t > hitTime(GIANT) && !cured) p = { ...monsterDance(beat(hitTime(GIANT)), 4), face: "zblink", energy: 0.2 };
+    // dance break: the head pops off its neck, spins once and lands back on
     const u = seg(t, 3.95, 4.92);
-    giant.head.position.set(0, 0.88 + (u > 0 && u < 1 ? 4 * 1.7 * u * (1 - u) : 0), 0);
-    if (u > 0 && u < 1) { giant.head.rotation.y = eio(u) * PI * 2; giant.head.rotation.z = Math.sin(u * PI * 6) * 0.4; giant.set; }
+    if (u > 0 && u < 1) p = { ...p, headPop: 4 * 3.2 * u * (1 - u), head: [eio(u) * PI * 2, 0], headTilt: Math.sin(u * PI * 6) * 0.4 };
+    put(giant, GIANT, 0, { ...p, t });
   }
 
   // ---------------- hero
@@ -312,10 +314,10 @@ const hand = (ch, s = 1) => () => ch.handWorld(s);
 const SH = [
   rw(0.0, "town", V3(0, 34, -58), V3(-3, 4.5, -88), V3(0, 4, -125), V3(0, 13, -138), { fov: 42 }),
   sh(T.zombie - 0.72, "town", V3(0, 11, -138), 0.28, 36, -8.8, { dd: -5, dyaw: -0.12, fov: 40 }),
-  sh(T.zombie, "town", hh(giant), -0.15, 16, -3.2, { dd: -2, whip: 1, fov: 36 }),
+  sh(T.zombie, "town", hh(giant, -1), -0.15, 34, -7, { dd: -4, whip: 1, fov: 34 }),
   sh(T.except, "town", hh(hero), 0.1, 2.2, 0.08, { dd: -0.7, whip: -1, fov: 36 }),
   rw(3.95, "town", V3(-4, 5, -78), V3(-3, 4, -84), V3(0, 13, -138), V3(0, 15, -138), { fov: 46 }),
-  sh(4.42, "town", () => giant.head.getWorldPosition(V3(0, 0, 0)).add(V3(0, 2.7, 0)), 0.3, 22, -3, { dyaw: 0.3, whip: 1, fov: 40 }),
+  sh(4.42, "town", () => giant.head.getWorldPosition(V3(0, 0, 0)).add(V3(0, 2.7, 0)), 0.3, 36, -6, { dyaw: 0.3, whip: 1, fov: 40 }),
   rw(4.95, "town", V3(6.5, 1.1, -96), V3(5, 1.6, -97), V3(0, 2.2, -112), V3(0, 2.6, -112), { fov: 50 }),
   sh(T.bite - 0.02, "town", V3(3.45, 1.75, -100.3), 0.2, 4.6, 0.3, { dd: -0.6, fov: 38 }),
   sh(T.DANCE - 0.05, "town", hh(X[0]), 0.35, 2.6, -0.7, { whip: 1, fov: 42, dyaw: 0.4 }),
