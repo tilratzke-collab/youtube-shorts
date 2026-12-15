@@ -1,0 +1,800 @@
+[
+{
+"id": "w0",
+"text": "In",
+"start": 0.25,
+"end": 0.35,
+"spk": "HERO"
+},
+{
+"id": "w1",
+"text": "this",
+"start": 0.35,
+"end": 0.49,
+"spk": "HERO"
+},
+{
+"id": "w2",
+"text": "town,",
+"start": 0.49,
+"end": 0.75,
+"spk": "HERO"
+},
+{
+"id": "w3",
+"text": "everyone",
+"start": 0.75,
+"end": 1.11,
+"spk": "HERO"
+},
+{
+"id": "w4",
+"text": "is",
+"start": 1.11,
+"end": 1.31,
+"spk": "HERO"
+},
+{
+"id": "w5",
+"text": "looksmaxxing!",
+"start": 1.31,
+"end": 1.93,
+"spk": "HERO"
+},
+{
+"id": "w6",
+"text": "Except",
+"start": 3.85,
+"end": 4.11,
+"spk": "HERO"
+},
+{
+"id": "w7",
+"text": "me.",
+"start": 4.11,
+"end": 4.37,
+"spk": "HERO"
+},
+{
+"id": "w8",
+"text": "Nobody",
+"start": 4.99,
+"end": 5.25,
+"spk": "HERO"
+},
+{
+"id": "w9",
+"text": "talks",
+"start": 5.25,
+"end": 5.57,
+"spk": "HERO"
+},
+{
+"id": "w10",
+"text": "here.",
+"start": 5.57,
+"end": 5.87,
+"spk": "HERO"
+},
+{
+"id": "w11",
+"text": "They",
+"start": 5.97,
+"end": 6.05,
+"spk": "HERO"
+},
+{
+"id": "w12",
+"text": "just",
+"start": 6.05,
+"end": 6.23,
+"spk": "HERO"
+},
+{
+"id": "w13",
+"text": "do",
+"start": 6.23,
+"end": 6.39,
+"spk": "HERO"
+},
+{
+"id": "w14",
+"text": "this.",
+"start": 6.39,
+"end": 6.59,
+"spk": "HERO"
+},
+{
+"id": "w15",
+"text": "My",
+"start": 8.45,
+"end": 8.58,
+"spk": "HERO"
+},
+{
+"id": "w16",
+"text": "mom?",
+"start": 8.58,
+"end": 9.04,
+"spk": "HERO"
+},
+{
+"id": "w17",
+"text": "Mewing.",
+"start": 9.29,
+"end": 9.68,
+"spk": "HERO"
+},
+{
+"id": "w18",
+"text": "My",
+"start": 10.39,
+"end": 10.54,
+"spk": "HERO"
+},
+{
+"id": "w19",
+"text": "teacher?",
+"start": 10.54,
+"end": 10.86,
+"spk": "HERO"
+},
+{
+"id": "w20",
+"text": "Mewing.",
+"start": 11.46,
+"end": 11.85,
+"spk": "HERO"
+},
+{
+"id": "w21",
+"text": "Even",
+"start": 12.56,
+"end": 12.73,
+"spk": "HERO"
+},
+{
+"id": "w22",
+"text": "the",
+"start": 12.73,
+"end": 12.85,
+"spk": "HERO"
+},
+{
+"id": "w23",
+"text": "mailman!",
+"start": 12.85,
+"end": 13.23,
+"spk": "HERO"
+},
+{
+"id": "w24",
+"text": "They",
+"start": 14.85,
+"end": 14.95,
+"spk": "HERO"
+},
+{
+"id": "w25",
+"text": "mew",
+"start": 14.95,
+"end": 15.15,
+"spk": "HERO"
+},
+{
+"id": "w26",
+"text": "at",
+"start": 15.15,
+"end": 15.19,
+"spk": "HERO"
+},
+{
+"id": "w27",
+"text": "breakfast.",
+"start": 15.19,
+"end": 15.53,
+"spk": "HERO"
+},
+{
+"id": "w28",
+"text": "They",
+"start": 15.91,
+"end": 15.95,
+"spk": "HERO"
+},
+{
+"id": "w29",
+"text": "mew",
+"start": 15.95,
+"end": 16.17,
+"spk": "HERO"
+},
+{
+"id": "w30",
+"text": "in",
+"start": 16.17,
+"end": 16.23,
+"spk": "HERO"
+},
+{
+"id": "w31",
+"text": "their",
+"start": 16.23,
+"end": 16.35,
+"spk": "HERO"
+},
+{
+"id": "w32",
+"text": "sleep.",
+"start": 16.35,
+"end": 16.61,
+"spk": "HERO"
+},
+{
+"id": "w33",
+"text": "It",
+"start": 17.27,
+"end": 17.37,
+"spk": "HERO"
+},
+{
+"id": "w34",
+"text": "all",
+"start": 17.37,
+"end": 17.55,
+"spk": "HERO"
+},
+{
+"id": "w35",
+"text": "started",
+"start": 17.55,
+"end": 17.87,
+"spk": "HERO"
+},
+{
+"id": "w36",
+"text": "with",
+"start": 17.87,
+"end": 18.07,
+"spk": "HERO"
+},
+{
+"id": "w37",
+"text": "the",
+"start": 18.07,
+"end": 18.17,
+"spk": "HERO"
+},
+{
+"id": "w38",
+"text": "Jawline",
+"start": 18.17,
+"end": 18.57,
+"spk": "HERO"
+},
+{
+"id": "w39",
+"text": "Coach.",
+"start": 18.57,
+"end": 18.85,
+"spk": "HERO"
+},
+{
+"id": "w40",
+"text": "Chin",
+"start": 19.5,
+"end": 19.69,
+"spk": "COACH"
+},
+{
+"id": "w41",
+"text": "up!",
+"start": 19.69,
+"end": 19.99,
+"spk": "COACH"
+},
+{
+"id": "w42",
+"text": "Tongue",
+"start": 20.13,
+"end": 20.27,
+"spk": "COACH"
+},
+{
+"id": "w43",
+"text": "on",
+"start": 20.27,
+"end": 20.45,
+"spk": "COACH"
+},
+{
+"id": "w44",
+"text": "the",
+"start": 20.45,
+"end": 20.59,
+"spk": "COACH"
+},
+{
+"id": "w45",
+"text": "roof!",
+"start": 20.59,
+"end": 20.87,
+"spk": "COACH"
+},
+{
+"id": "w46",
+"text": "Never",
+"start": 21.17,
+"end": 21.41,
+"spk": "COACH"
+},
+{
+"id": "w47",
+"text": "smile!",
+"start": 21.41,
+"end": 21.83,
+"spk": "COACH"
+},
+{
+"id": "w48",
+"text": "And",
+"start": 22.63,
+"end": 22.74,
+"spk": "HERO"
+},
+{
+"id": "w49",
+"text": "the",
+"start": 22.74,
+"end": 22.82,
+"spk": "HERO"
+},
+{
+"id": "w50",
+"text": "whole",
+"start": 22.82,
+"end": 22.98,
+"spk": "HERO"
+},
+{
+"id": "w51",
+"text": "town",
+"start": 22.98,
+"end": 23.24,
+"spk": "HERO"
+},
+{
+"id": "w52",
+"text": "listened.",
+"start": 23.24,
+"end": 23.58,
+"spk": "HERO"
+},
+{
+"id": "w53",
+"text": "You!",
+"start": 25.5,
+"end": 25.74,
+"spk": "COACH"
+},
+{
+"id": "w54",
+"text": "Why",
+"start": 25.96,
+"end": 26.14,
+"spk": "COACH"
+},
+{
+"id": "w55",
+"text": "aren't",
+"start": 26.14,
+"end": 26.46,
+"spk": "COACH"
+},
+{
+"id": "w56",
+"text": "you",
+"start": 26.46,
+"end": 26.52,
+"spk": "COACH"
+},
+{
+"id": "w57",
+"text": "mewing?",
+"start": 26.52,
+"end": 26.82,
+"spk": "COACH"
+},
+{
+"id": "w58",
+"text": "Because",
+"start": 27.44,
+"end": 27.61,
+"spk": "HERO"
+},
+{
+"id": "w59",
+"text": "I'm",
+"start": 27.61,
+"end": 27.87,
+"spk": "HERO"
+},
+{
+"id": "w60",
+"text": "eating",
+"start": 27.87,
+"end": 27.97,
+"spk": "HERO"
+},
+{
+"id": "w61",
+"text": "a",
+"start": 27.97,
+"end": 28.15,
+"spk": "HERO"
+},
+{
+"id": "w62",
+"text": "sandwich.",
+"start": 28.15,
+"end": 28.45,
+"spk": "HERO"
+},
+{
+"id": "w63",
+"text": "A",
+"start": 29.21,
+"end": 29.33,
+"spk": "COACH"
+},
+{
+"id": "w64",
+"text": "sandwich?",
+"start": 29.33,
+"end": 29.77,
+"spk": "COACH"
+},
+{
+"id": "w65",
+"text": "You'll",
+"start": 29.77,
+"end": 30.41,
+"spk": "COACH"
+},
+{
+"id": "w66",
+"text": "ruin",
+"start": 30.41,
+"end": 30.71,
+"spk": "COACH"
+},
+{
+"id": "w67",
+"text": "your",
+"start": 30.71,
+"end": 30.91,
+"spk": "COACH"
+},
+{
+"id": "w68",
+"text": "jawline!",
+"start": 30.91,
+"end": 31.49,
+"spk": "COACH"
+},
+{
+"id": "w69",
+"text": "So",
+"start": 32.16,
+"end": 32.29,
+"spk": "HERO"
+},
+{
+"id": "w70",
+"text": "he",
+"start": 32.29,
+"end": 32.39,
+"spk": "HERO"
+},
+{
+"id": "w71",
+"text": "challenged",
+"start": 32.39,
+"end": 32.73,
+"spk": "HERO"
+},
+{
+"id": "w72",
+"text": "me.",
+"start": 32.73,
+"end": 33.03,
+"spk": "HERO"
+},
+{
+"id": "w73",
+"text": "A",
+"start": 33.03,
+"end": 33.23,
+"spk": "HERO"
+},
+{
+"id": "w74",
+"text": "mog-off.",
+"start": 33.23,
+"end": 33.71,
+"spk": "HERO"
+},
+{
+"id": "w75",
+"text": "In",
+"start": 34.22,
+"end": 34.34,
+"spk": "HERO"
+},
+{
+"id": "w76",
+"text": "front",
+"start": 34.34,
+"end": 34.5,
+"spk": "HERO"
+},
+{
+"id": "w77",
+"text": "of",
+"start": 34.5,
+"end": 34.66,
+"spk": "HERO"
+},
+{
+"id": "w78",
+"text": "everyone.",
+"start": 34.66,
+"end": 34.94,
+"spk": "HERO"
+},
+{
+"id": "w79",
+"text": "He",
+"start": 36.78,
+"end": 36.86,
+"spk": "HERO"
+},
+{
+"id": "w80",
+"text": "mewed",
+"start": 36.86,
+"end": 37.14,
+"spk": "HERO"
+},
+{
+"id": "w81",
+"text": "so",
+"start": 37.14,
+"end": 37.24,
+"spk": "HERO"
+},
+{
+"id": "w82",
+"text": "hard,",
+"start": 37.24,
+"end": 37.58,
+"spk": "HERO"
+},
+{
+"id": "w83",
+"text": "his",
+"start": 37.58,
+"end": 37.8,
+"spk": "HERO"
+},
+{
+"id": "w84",
+"text": "chin",
+"start": 37.8,
+"end": 38.08,
+"spk": "HERO"
+},
+{
+"id": "w85",
+"text": "got",
+"start": 38.08,
+"end": 38.28,
+"spk": "HERO"
+},
+{
+"id": "w86",
+"text": "bigger.",
+"start": 38.28,
+"end": 38.54,
+"spk": "HERO"
+},
+{
+"id": "w87",
+"text": "And",
+"start": 39.29,
+"end": 39.41,
+"spk": "HERO"
+},
+{
+"id": "w88",
+"text": "I",
+"start": 39.41,
+"end": 39.49,
+"spk": "HERO"
+},
+{
+"id": "w89",
+"text": "just",
+"start": 39.49,
+"end": 39.65,
+"spk": "HERO"
+},
+{
+"id": "w90",
+"text": "smiled.",
+"start": 39.65,
+"end": 39.99,
+"spk": "HERO"
+},
+{
+"id": "w91",
+"text": "Then",
+"start": 41.0,
+"end": 41.11,
+"spk": "HERO"
+},
+{
+"id": "w92",
+"text": "something",
+"start": 41.11,
+"end": 41.35,
+"spk": "HERO"
+},
+{
+"id": "w93",
+"text": "weird",
+"start": 41.35,
+"end": 41.63,
+"spk": "HERO"
+},
+{
+"id": "w94",
+"text": "happened.",
+"start": 41.63,
+"end": 42.05,
+"spk": "HERO"
+},
+{
+"id": "w95",
+"text": "They",
+"start": 42.23,
+"end": 42.29,
+"spk": "HERO"
+},
+{
+"id": "w96",
+"text": "smiled",
+"start": 42.29,
+"end": 42.63,
+"spk": "HERO"
+},
+{
+"id": "w97",
+"text": "back!",
+"start": 42.63,
+"end": 42.91,
+"spk": "HERO"
+},
+{
+"id": "w98",
+"text": "No!",
+"start": 43.48,
+"end": 43.75,
+"spk": "COACH"
+},
+{
+"id": "w99",
+"text": "Tongue",
+"start": 43.75,
+"end": 44.15,
+"spk": "COACH"
+},
+{
+"id": "w100",
+"text": "up!",
+"start": 44.15,
+"end": 44.43,
+"spk": "COACH"
+},
+{
+"id": "w101",
+"text": "Tongue",
+"start": 44.67,
+"end": 44.83,
+"spk": "COACH"
+},
+{
+"id": "w102",
+"text": "up!",
+"start": 44.83,
+"end": 45.17,
+"spk": "COACH"
+},
+{
+"id": "w103",
+"text": "Too",
+"start": 45.75,
+"end": 45.87,
+"spk": "HERO"
+},
+{
+"id": "w104",
+"text": "late.",
+"start": 45.87,
+"end": 46.07,
+"spk": "HERO"
+},
+{
+"id": "w105",
+"text": "Now",
+"start": 46.23,
+"end": 46.33,
+"spk": "HERO"
+},
+{
+"id": "w106",
+"text": "everyone",
+"start": 46.33,
+"end": 46.65,
+"spk": "HERO"
+},
+{
+"id": "w107",
+"text": "in",
+"start": 46.65,
+"end": 46.83,
+"spk": "HERO"
+},
+{
+"id": "w108",
+"text": "this",
+"start": 46.83,
+"end": 46.95,
+"spk": "HERO"
+},
+{
+"id": "w109",
+"text": "town",
+"start": 46.95,
+"end": 47.19,
+"spk": "HERO"
+},
+{
+"id": "w110",
+"text": "smiles.",
+"start": 47.19,
+"end": 47.57,
+"spk": "HERO"
+},
+{
+"id": "w111",
+"text": "Well...",
+"start": 48.43,
+"end": 48.58,
+"spk": "HERO"
+},
+{
+"id": "w112",
+"text": "almost",
+"start": 48.7,
+"end": 48.96,
+"spk": "HERO"
+},
+{
+"id": "w113",
+"text": "everyone.",
+"start": 48.96,
+"end": 49.28,
+"spk": "HERO"
+}
+]

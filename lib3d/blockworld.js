@@ -229,7 +229,7 @@ export function stick(parent, a, b, color = "#ffd84a", r = 0.04) {
 
 // ------------------------------------------------------------------ faces (canvas, drawn on the head's front)
 const FACES = {};
-export const MOODS = ["zombie", "zgroan", "zblink", "evil", "evillaugh", "fierce", "cry", "neutral", "happy", "laugh", "proud", "smug", "shock", "annoyed", "determined", "cheer", "sad", "talk", "sleep", "worried"];
+export const MOODS = ["zombie", "zgroan", "zblink", "evil", "evillaugh", "fierce", "cry", "neutral", "happy", "laugh", "proud", "smug", "shock", "annoyed", "determined", "cheer", "sad", "talk", "sleep", "worried", "mew", "mog", "mewsmile"];
 function drawFace(kind, skin) {
   return canvasTex(512, 512, (g) => {
     if (skin && skin !== "none") { g.fillStyle = skin; g.fillRect(0, 0, 512, 512); }
@@ -273,6 +273,15 @@ function drawFace(kind, skin) {
         else { g.beginPath(); g.moveTo(150, MY - 24); g.quadraticCurveTo(256, MY + 86, 362, MY - 24); g.quadraticCurveTo(256, MY + 30, 150, MY - 24); g.fill(); g.fillStyle = "#fff"; for (let k = 0; k < 7; k++) g.fillRect(178 + k * 23, MY - 4 + Math.abs(k - 3) * -5, 17, 22); g.fillStyle = "#1b1410"; }
         break; }
       case "fierce": eye(L, EY + 6, 32); eye(R, EY + 6, 32); g.lineWidth = 22; line(L - 46, EY - 62, L + 34, EY - 34); line(R + 46, EY - 62, R - 34, EY - 34); g.lineWidth = 18; g.beginPath(); g.moveTo(206, MY - 6); g.lineTo(306, MY - 6); g.lineTo(290, MY + 30); g.lineTo(222, MY + 30); g.closePath(); g.fill(); g.fillStyle = "#fff"; g.fillRect(214, MY - 2, 84, 14); g.fillStyle = "#1b1410"; break;
+      case "mew": case "mog": case "mewsmile": {
+        // looksmaxxing face: heavy half-lidded "hunter eyes", one brow cocked, lips pressed, jaw shading lines
+        const lid = (x, y, r) => { g.fillStyle = "#ffffff"; g.beginPath(); g.ellipse(x, y, r * 0.95, r * 0.62, 0, 0, TAU); g.fill(); g.fillStyle = "#1b1410"; g.beginPath(); g.ellipse(x + (kind === "mog" ? 14 : 4), y + 6, r * 0.42, r * 0.5, 0, 0, TAU); g.fill(); const bare = !skin || skin === "none"; if (bare) g.globalCompositeOperation = "destination-out"; g.fillStyle = bare ? "#000" : skin; g.fillRect(x - r * 1.2, y - r * 1.2, r * 2.4, r * 0.95); g.globalCompositeOperation = "source-over"; g.fillStyle = "#1b1410"; g.lineWidth = 14; line(x - r, y - r * 0.26, x + r, y - r * 0.26); g.lineWidth = 18; };
+        lid(L, EY + 10, 40); lid(R, EY + 10, 40);
+        g.lineWidth = 20; line(L - 44, EY - 40, L + 34, EY - 34); line(R - 34, EY - 58, R + 44, EY - 82); g.lineWidth = 18;   // right brow raised
+        if (kind === "mewsmile") { arc(256, MY - 50, 64, 0.35, Math.PI - 0.35); }
+        else { g.lineWidth = 14; g.beginPath(); g.moveTo(222, MY + 4); g.quadraticCurveTo(256, MY - 4, 292, MY + 6); g.stroke(); g.lineWidth = 18; }
+        g.strokeStyle = "rgba(60,30,20,0.28)"; g.lineWidth = 10; line(120, 300, 196, 452); line(392, 300, 316, 452); line(232, 300, 240, 312); g.strokeStyle = "#1b1410"; g.lineWidth = 18;
+        break; }
       case "cry": eye(L, EY + 8, 30); eye(R, EY + 8, 30); line(L - 36, EY - 44, L + 30, EY - 64); line(R + 36, EY - 44, R - 30, EY - 64); arc(256, MY + 50, 50, Math.PI + 0.5, TAU - 0.5); g.fillStyle = "#6fc8ff"; g.beginPath(); g.ellipse(L - 4, EY + 70, 16, 28, 0, 0, TAU); g.fill(); g.beginPath(); g.ellipse(L - 8, EY + 130, 12, 20, 0, 0, TAU); g.fill(); g.fillStyle = "#1b1410"; break;
     }
   });
