@@ -12,7 +12,7 @@
   window.__hf.buildReady["world"] = new Promise((r) => { window.__worldResolve = r; });
   window.addEventListener("hf-seek", (e) => { window.__worldT = e.detail.time; if (window.__worldRender) window.__worldRender(e.detail.time); });
   window.__timelines = window.__timelines || {};
-  window.__timelines["world"] = gsap.timeline({ paused: true }).to({}, { duration: 53.0 }, 0);
+  window.__timelines["world"] = gsap.timeline({ paused: true }).to({}, { duration: 54.0 }, 0);
 </script>
 <script type="module" src="./assets/world.js"></script>
 </template>
