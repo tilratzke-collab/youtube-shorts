@@ -62,9 +62,10 @@ TS = dict(started=w("it"), hold=w("hold"), neighbors=w("he"), but=w("but"), then
           well=w("well"), human=w("they", 7))
 DROP, IMPACT = S(37.17), S(49.67)
 M = MU.Music(T.dur, 120, 0.17)
-for sec in [(0, BRK_AT, "groove"), (BRK_AT, S(5.05), "battle"), (S(5.05), TS["started"] - 0.05, "groove"), (TS["started"] - 0.05, S(9.57), "break"), (S(9.57), TS["neighbors"], "villain"), (TS["neighbors"], TS["but"], "sad"),
+MUSIC_ONLY_IN_BREAK = True     # owner: no background music under the voice, only the monster's wild dance break
+for sec in ([(BRK_AT, S(5.05), "battle")] if MUSIC_ONLY_IN_BREAK else [(0, BRK_AT, "groove"), (BRK_AT, S(5.05), "battle"), (S(5.05), TS["started"] - 0.05, "groove"), (TS["started"] - 0.05, S(9.57), "break"), (S(9.57), TS["neighbors"], "villain"), (TS["neighbors"], TS["but"], "sad"),
             (TS["but"], TS["then"], "fight"), (TS["then"], DROP, "build"), (DROP, TS["so"], "battle"), (TS["so"], IMPACT - 0.12, "pre"),
-            (IMPACT, TS["well"] - 0.1, "happy"), (TS["well"], T.dur, "outro")]:
+            (IMPACT, TS["well"] - 0.1, "happy"), (TS["well"], T.dur, "outro")]):
     M.section(*sec)
 mus = M.render(voice=voice, duck=0.8, master=0.48)
 g = np.ones(len(mus)); n0, n1 = int(0.2 * SR), int(3.6 * SR); g[n0:n1] = 0.4; g[n1:n1 + int(0.3 * SR)] = np.linspace(0.4, 1, int(0.3 * SR))   # whispered hook stays clear
