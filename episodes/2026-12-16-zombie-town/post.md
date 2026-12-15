@@ -26,3 +26,7 @@ In this town, everyone is a zombie… except me 🧟‍♂️🕺 Who wins the d
 - Cuts every 0.5-1 s, whip pans with motion blur, flashes, speed lines, freeze frames.
 - Music drop at 37.2 s (battle), impact on the beat at 49.7 s (cure).
 - Loop ending: "Well… almost everyone." → one zombie still dancing.
+
+## Published as draft
+- Video: https://raw.githubusercontent.com/tilratzke-collab/youtube-shorts/892b512be81a2d4facc9da12e1d103cf7a09ceaf/2026-12-16-zombie-town.mp4
+- Metricool draft (YouTube Short, Wed 16.12.2026 17:30 Europe/Berlin): https://app.metricool.com/planner/calendar?blogId=8899917&openWithPostUuid=-2205822839491506867
