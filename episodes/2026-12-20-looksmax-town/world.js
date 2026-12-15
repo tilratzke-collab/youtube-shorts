@@ -118,14 +118,14 @@ function pose(t) {
   }
   if (t < T.nobody) {
     let p = { face: "neutral", l: [0.9, 0.15], show: { sandwich: true }, head: [0.15 * Math.sin(t * 1.5), 0] };
-    if (t >= END_LOOKS) p = { face: "worried", l: [0.9, 0.15], show: { sandwich: true }, head: [-0.5 + 0.1 * Math.sin(t * 3), 0.05] };   // looks around at the mewing
-    if (t >= T.except) { const u = seg(t, T.except + 0.25, T.except + 0.5); p = { face: u > 0 ? "happy" : "smug", l: [lerp(0.9, 2.3, eout(u)), lerp(0.15, -0.45, u)], r: [0.4, 0.75], show: { sandwich: true }, head: [0, -0.05] }; }
+    if (t >= END_LOOKS) p = { face: "shock", l: [0.9, 0.15], show: { sandwich: true }, head: [-0.5 + 0.1 * Math.sin(t * 3), 0.05] };   // looks around at the mewing
+    if (t >= T.except) { const u = seg(t, T.except + 0.25, T.except + 0.5); p = { face: u > 0 ? "laugh" : "smug", l: [lerp(0.9, 2.5, eout(u)), lerp(0.15, 0.55, u)], r: [0.4, 0.75], show: { sandwich: true }, head: [0, -0.05] }; }
     put(hero, HERO_P, 0, p);
   }
   if (between(t, T.started, T.so)) {
     // hero at the back of the crowd, facing the stage; eats when asked
     let p = { face: "neutral", l: [0.9, 0.15], show: { sandwich: true } };
-    if (t >= T.you) p = { face: "shock", l: [0.9, 0.15], show: { sandwich: true }, head: [0, 0.05] };
+    if (t >= T.you) p = { face: t < T.you + 0.7 ? "scream" : "shock", l: [0.9, 0.15], show: { sandwich: true }, head: [0, 0.05], lean: -0.08 * (1 - seg(t, T.you, T.you + 0.7)) };
     if (t >= T.because) { const u = seg(t, T.eating, T.eating + 0.2) * (1 - seg(t, T.sandwich + 0.35, T.sandwich + 0.6)); p = { face: u > 0.5 ? "laugh" : "happy", l: [lerp(0.9, 2.35, eout(u)), lerp(0.15, -0.5, u)], show: { sandwich: true }, head: [0, 0.08 * u] }; }
     if (t >= T.aSand) p = { face: "happy", l: [1.2, 0.1], r: [0.4, 0.7], show: { sandwich: true } };
     put(hero, HERO_P, PI, p);
@@ -165,9 +165,9 @@ function pose(t) {
     if (t >= T.tongue && t < T.never) p = { mew: 0.45 };
     if (t >= T.never && t < T.andWhole) p = { face: "fierce", l: [1.55 + 0.2 * Math.sin(t * 24), 0.05], r: [-0.1, 0.55], head: [0.2 * Math.sin(t * 12), 0] };
     if (t >= T.andWhole && t < T.you) p = { face: "mog", l: [-0.1, 0.55], r: [-0.1, 0.55], head: [0.15 * Math.sin(t * 1.4), -0.25] };
-    if (t >= T.you && t < T.because) p = { face: "fierce", r: [1.62, -0.05], l: [-0.1, 0.55], lean: 0.08 };
+    if (t >= T.you && t < T.because) p = { face: "furious", r: [1.62, -0.05], l: [-0.1, 0.55], lean: 0.08, head: [0.08 * Math.sin(t * 20), 0] };
     if (t >= T.because && t < T.aSand) p = { face: "annoyed", l: [-0.1, 0.55], r: [-0.1, 0.55] };
-    if (t >= T.aSand) p = { face: "shock", l: [2.75, 0.25], r: [2.75, 0.25], lean: -0.12, head: [0, 0.1] };
+    if (t >= T.aSand) p = { face: "scream", l: [2.75, 0.25], r: [2.75, 0.25], lean: -0.12, head: [0, 0.1] };
     put(coach, ST_C.clone().add(V3(0, 0, 0.5)), 0, p);
     coach.setJaw(1.4);
   }
@@ -177,12 +177,12 @@ function pose(t) {
     coach.setJaw(jaw);
     let pc = { face: "mog", l: [-0.1, 0.55], r: [-0.1, 0.55], head: [0, -0.2] };
     if (t >= T.he) pc = { mew: t - T.he + 0.6 };
-    if (t >= T.smiledBack) pc = { face: "shock", l: [1.6, 0.5], r: [1.6, 0.5], lean: -0.1 };
-    if (t >= T.no) { const x = Math.sin(t * 20); pc = { face: "fierce", l: [2.4 + 0.5 * x, 0.6], r: [2.4 - 0.5 * x, 0.6], hop: 0.12 * Math.abs(x), head: [0, -0.3] }; }
+    if (t >= T.smiledBack) pc = { face: "scream", l: [1.6, 0.5], r: [1.6, 0.5], lean: -0.1 };
+    if (t >= T.no) { const x = Math.sin(t * 20); pc = { face: "furious", l: [2.4 + 0.5 * x, 0.6], r: [2.4 - 0.5 * x, 0.6], hop: 0.12 * Math.abs(x), head: [0, -0.3] }; }
     if (t >= T.late) { const x = Math.sin(PI * (t - T.late) * 2.2); pc = { face: t > T.now + 0.6 ? "happy" : "sad", l: [t > T.now + 0.6 ? 2.5 + 0.5 * x : 0.2, 0.5], r: [t > T.now + 0.6 ? 2.5 - 0.5 * x : 0.2, 0.5], hop: t > T.now + 0.6 ? 0.2 * Math.abs(x) : 0 }; }
     put(coach, ST_COACH, -PI / 2, pc);
     let ph = { face: "neutral", l: [0.9, 0.15], show: { sandwich: true } };
-    if (t >= T.he) ph = { face: "worried", l: [0.9, 0.15], show: { sandwich: true }, head: [0, 0.05] };
+    if (t >= T.he) ph = { face: t >= T.bigger ? "shock" : "worried", l: [0.9, 0.15], show: { sandwich: true }, head: [0, 0.05], lean: t >= T.bigger ? -0.1 : 0 };
     if (t >= T.andI) ph = { face: t >= T.smiled - 0.05 ? "happy" : "neutral", l: [0.9, 0.15], show: { sandwich: true } };
     if (t >= T.then) ph = { face: "happy", l: [0.9, 0.15], show: { sandwich: true }, head: [0.25 * Math.sin(t * 2), 0] };
     if (t >= T.now) { const x = Math.sin(PI * (t - T.now) * 2.2 + 1); ph = { face: "cheer", l: [2.5 + 0.5 * x, 0.6], r: [2.5 - 0.5 * x, 0.6], hop: 0.25 * Math.abs(x), show: { sandwich: true } }; }
@@ -231,7 +231,7 @@ const SH = [
   sh(END_THIS - 0.1, "town", hh(nb1), PI / 2 - 0.9, 2.7, 0.0, { whip: 1, fov: 36 }),
   sh(END_THIS + 0.55, "town", hh(nb2), -PI / 2 + 0.9, 2.7, 0.05, { fov: 36 }),
   sh(END_THIS + 1.05, "town", V3(0, 1.6, -94), 0.25, 11, 1.2, { dd: -3, dyaw: -0.2, fov: 48 }),
-  sh(T.mom, "town", body(mom, 1.3), PI / 2 + 0.2, 4.0, 0.3, { dd: -1, fov: 38 }),
+  sh(T.mom, "town", body(mom, 1.75), PI / 2 + 0.2, 4.6, 0.2, { dd: -1, fov: 38 }),
   sh(T.momMew - 0.05, "town", hh(mom), PI / 2 - 0.05, 2.6, 0.0, { whip: 1, dd: -0.2, fov: 36 }),
   sh(T.teacher, "town", body(teacher, 1.3), -PI / 2 - 0.55, 4.5, 0.3, { dd: -0.8, fov: 40 }),
   sh(T.teachMew - 0.05, "town", hh(teacher), -PI / 2 + 0.05, 2.6, 0.0, { whip: -1, dd: -0.2, fov: 36 }),
@@ -260,7 +260,7 @@ const SH = [
   rw(END_FRONT + 0.95, "town", V3(-20, 14, -86), V3(-14, 17, -80), V3(0, 1, -100), V3(0, 1, -101), { fov: 46 }),
   sh(T.he, "town", hh(coach), -0.95, 3.5, -0.1, { dd: -0.5, fov: 38 }),
   sh(T.chinB, "town", chin(coach), -1.1, 3.3, -0.35, { whip: 1, dd: -0.2, fov: 40 }),
-  sh(T.andI, "town", hh(hero), 0.35, 3.5, 0.0, { dd: -0.9, fov: 36 }),
+  sh(T.andI, "town", hh(hero), 0.85, 2.9, 0.0, { dd: -0.6, fov: 36 }),
   sh(T.then, "town", hh(X[1]), PI, 2.9, 0.05, { dd: -0.3, fov: 36 }),
   sh(T.smiledBack, "town", V3(0, 1.6, -100), PI, 14, 3, { whip: 1, dd: -3, fov: 46 }),
   sh(T.no, "town", hh(coach), -0.95, 3.3, -0.1, { whip: -1, fov: 38, roll: -0.12 }),

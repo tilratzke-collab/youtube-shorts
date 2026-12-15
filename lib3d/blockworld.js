@@ -229,13 +229,13 @@ export function stick(parent, a, b, color = "#ffd84a", r = 0.04) {
 
 // ------------------------------------------------------------------ faces (canvas, drawn on the head's front)
 const FACES = {};
-export const MOODS = ["zombie", "zgroan", "zblink", "evil", "evillaugh", "fierce", "cry", "neutral", "happy", "laugh", "proud", "smug", "shock", "annoyed", "determined", "cheer", "sad", "talk", "sleep", "worried", "mew", "mog", "mewsmile"];
+export const MOODS = ["zombie", "zgroan", "zblink", "evil", "evillaugh", "fierce", "cry", "neutral", "happy", "laugh", "proud", "smug", "shock", "annoyed", "determined", "cheer", "sad", "talk", "sleep", "worried", "mew", "mog", "mewsmile", "scream", "furious"];
 function drawFace(kind, skin) {
   return canvasTex(512, 512, (g) => {
     if (skin && skin !== "none") { g.fillStyle = skin; g.fillRect(0, 0, 512, 512); }
-    g.lineCap = g.lineJoin = "round"; g.strokeStyle = g.fillStyle = "#1b1410"; g.lineWidth = 18;
-    const L = 176, R = 336, EY = 222, MY = 352;
-    const eye = (x, y, r = 34) => { g.fillStyle = "#ffffff"; g.beginPath(); g.ellipse(x, y, r * 0.8, r, 0, 0, TAU); g.fill(); g.fillStyle = "#1b1410"; g.beginPath(); g.ellipse(x + 4, y + 6, r * 0.5, r * 0.62, 0, 0, TAU); g.fill(); g.fillStyle = "#ffffff"; g.beginPath(); g.arc(x + 12, y - 6, r * 0.18, 0, TAU); g.fill(); g.fillStyle = "#1b1410"; };
+    g.lineCap = g.lineJoin = "round"; g.strokeStyle = g.fillStyle = "#1b1410"; g.lineWidth = 20;
+    const L = 172, R = 340, EY = 222, MY = 352;
+    const eye = (x, y, r = 42) => { g.fillStyle = "#ffffff"; g.beginPath(); g.ellipse(x, y, r * 0.8, r, 0, 0, TAU); g.fill(); g.fillStyle = "#1b1410"; g.beginPath(); g.ellipse(x + 4, y + 6, r * 0.5, r * 0.62, 0, 0, TAU); g.fill(); g.fillStyle = "#ffffff"; g.beginPath(); g.arc(x + 12, y - 6, r * 0.18, 0, TAU); g.fill(); g.fillStyle = "#1b1410"; };
     const arc = (x, y, r, a0, a1) => { g.beginPath(); g.arc(x, y, r, a0, a1); g.stroke(); };
     const line = (x0, y0, x1, y1) => { g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); };
     const brows = (dl, dr) => { line(L - 40, EY - 62 + dl, L + 34, EY - 70 - dl); line(R - 34, EY - 70 - dr, R + 40, EY - 62 + dr); };
@@ -248,7 +248,9 @@ function drawFace(kind, skin) {
       case "laugh": arc(L, EY + 12, 30, Math.PI + 0.3, TAU - 0.3); arc(R, EY + 12, 30, Math.PI + 0.3, TAU - 0.3); brows(-6, -6); mouthOpen(86, 66); blush(); break;
       case "proud": arc(L, EY + 10, 28, Math.PI + 0.3, TAU - 0.3); arc(R, EY + 10, 28, Math.PI + 0.3, TAU - 0.3); brows(-8, -8); arc(256, MY - 56, 74, 0.3, Math.PI - 0.3); break;
       case "smug": line(L - 34, EY, L + 30, EY); g.beginPath(); g.ellipse(L, EY + 14, 18, 14, 0, 0, TAU); g.fill(); line(R - 30, EY, R + 34, EY); g.beginPath(); g.ellipse(R, EY + 14, 18, 14, 0, 0, TAU); g.fill(); line(R - 36, EY - 66, R + 36, EY - 80); g.beginPath(); g.moveTo(206, MY + 4); g.quadraticCurveTo(262, MY + 24, 306, MY - 18); g.stroke(); break;
-      case "shock": eye(L, EY, 46); eye(R, EY, 46); brows(-16, -16); g.beginPath(); g.ellipse(256, MY + 24, 34, 48, 0, 0, TAU); g.fill(); break;
+      case "shock": eye(L, EY - 4, 58); eye(R, EY - 4, 58); brows(-24, -24); g.beginPath(); g.ellipse(256, MY + 30, 42, 58, 0, 0, TAU); g.fill(); g.fillStyle = "#ff6b7e"; g.beginPath(); g.ellipse(256, MY + 62, 26, 18, 0, 0, TAU); g.fill(); g.fillStyle = "#1b1410"; break;
+      case "scream": eye(L, EY - 6, 62); eye(R, EY - 6, 62); brows(-28, -28); g.beginPath(); g.moveTo(170, MY - 20); g.quadraticCurveTo(256, MY - 40, 342, MY - 20); g.quadraticCurveTo(330, MY + 120, 256, MY + 124); g.quadraticCurveTo(182, MY + 120, 170, MY - 20); g.fill(); g.save(); g.clip(); g.fillStyle = "#fff"; g.fillRect(160, MY - 40, 200, 30); g.fillStyle = "#ff6b7e"; g.beginPath(); g.ellipse(256, MY + 110, 54, 34, 0, 0, TAU); g.fill(); g.restore(); g.fillStyle = "#1b1410"; break;
+      case "furious": eye(L, EY + 6, 38); eye(R, EY + 6, 38); g.lineWidth = 26; line(L - 54, EY - 74, L + 40, EY - 30); line(R + 54, EY - 74, R - 40, EY - 30); g.lineWidth = 20; g.beginPath(); g.moveTo(180, MY - 10); g.lineTo(332, MY - 10); g.lineTo(312, MY + 60); g.lineTo(200, MY + 60); g.closePath(); g.fill(); g.fillStyle = "#fff"; g.fillRect(192, MY - 4, 128, 20); g.fillRect(204, MY + 38, 104, 16); g.fillStyle = "#1b1410"; break;
       case "annoyed": line(L - 34, EY + 4, L + 34, EY + 4); g.beginPath(); g.ellipse(L, EY + 18, 16, 12, 0, 0, TAU); g.fill(); line(R - 34, EY + 4, R + 34, EY + 4); g.beginPath(); g.ellipse(R, EY + 18, 16, 12, 0, 0, TAU); g.fill(); arc(256, MY + 56, 52, Math.PI + 0.5, TAU - 0.5); break;
       case "determined": eye(L, EY + 6, 30); eye(R, EY + 6, 30); line(L - 40, EY - 56, L + 34, EY - 36); line(R + 40, EY - 56, R - 34, EY - 36); line(222, MY + 6, 292, MY); break;
       case "cheer": eye(L, EY, 36); eye(R, EY, 36); brows(-12, -12); mouthOpen(84, 70); blush(); break;
@@ -306,17 +308,18 @@ export class BlockChar {
     this.shadow = mesh(new THREE.CircleGeometry(0.55, 24), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.22, depthWrite: false }), root, 0, 0.02, 0); this.shadow.rotation.x = -Math.PI / 2;
     const body = (this.body = new THREE.Group()); root.add(body); body.position.y = 0.9;
     // legs (pivot at hip)
-    this.legs = [-1, 1].map((sx) => { const g = new THREE.Group(); g.position.set(sx * 0.17, 0, 0); body.add(g); mesh(roundedBox(0.3, 0.78, 0.32, 0.05), O.pants, g, 0, -0.42, 0); mesh(roundedBox(0.32, 0.14, 0.42, 0.05), O.shoes, g, 0, -0.84, 0.04); return g; });
+    const AV = O.avatar;   // avatar look: chunky square limbs, crisp blocks (opt-in)
+    this.legs = [-1, 1].map((sx) => { const g = new THREE.Group(); g.position.set(sx * (AV ? 0.165 : 0.17), 0, 0); body.add(g); mesh(AV ? roundedBox(0.33, 0.8, 0.38, 0.03) : roundedBox(0.3, 0.78, 0.32, 0.05), O.pants, g, 0, -0.42, 0); mesh(AV ? roundedBox(0.34, 0.12, 0.44, 0.03) : roundedBox(0.32, 0.14, 0.42, 0.05), O.shoes, g, 0, -0.85, 0.03); return g; });
     // torso
-    mesh(roundedBox(0.72, 0.82, 0.4, 0.07), O.shirt, body, 0, 0.42, 0);
+    mesh(AV ? roundedBox(0.66, 0.84, 0.38, 0.03) : roundedBox(0.72, 0.82, 0.4, 0.07), O.shirt, body, 0, 0.42, 0);
     if (O.emblem) { const e = mesh(new THREE.CircleGeometry(0.17, 24), "#ffffff", body, 0, 0.5, 0.205); const tex = canvasTex(128, 128, (g) => { g.fillStyle = O.shirt; g.fillRect(0, 0, 128, 128); g.fillStyle = O.emblemColor; g.font = "900 104px Inter, Arial"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(O.emblem, 64, 70); }); e.material = new THREE.MeshToonMaterial({ map: tex, gradientMap: ramp }); }
     // arms (pivot at shoulder)
-    this.arms = [-1, 1].map((sx) => { const g = new THREE.Group(); g.position.set(sx * 0.5, 0.74, 0); body.add(g); mesh(roundedBox(0.26, 0.7, 0.3, 0.06), O.shirt, g, 0, -0.27, 0); this.skinMats = this.skinMats || []; this.skinMats.push(mesh(roundedBox(0.25, 0.22, 0.27, 0.07), toon(O.skin, {}), g, 0, -0.68, 0).material); const hand = new THREE.Group(); hand.position.set(0, -0.74, 0.02); g.add(hand); g.userData.hand = hand; return g; });
+    this.arms = [-1, 1].map((sx) => { const g = new THREE.Group(); g.position.set(sx * 0.5, 0.74, 0); body.add(g); mesh(AV ? roundedBox(0.34, 0.64, 0.37, 0.03) : roundedBox(0.26, 0.7, 0.3, 0.06), O.shirt, g, 0, AV ? -0.24 : -0.27, 0); this.skinMats = this.skinMats || []; this.skinMats.push(mesh(AV ? roundedBox(0.33, 0.2, 0.36, 0.03) : roundedBox(0.25, 0.22, 0.27, 0.07), toon(O.skin, {}), g, 0, -0.66, 0).material); const hand = new THREE.Group(); hand.position.set(0, -0.74, 0.02); g.add(hand); g.userData.hand = hand; return g; });
     // head
     const head = (this.head = new THREE.Group()); head.position.y = 0.88; body.add(head);
     this.skinMats = this.skinMats || [];
     this.headBox = mesh(roundedBox(0.66, 0.62, 0.6, 0.12, 5), toon(O.skin, {}), head, 0, 0.3, 0); this.skinMats.push(this.headBox.material);
-    this.face = mesh(new THREE.PlaneGeometry(0.5, 0.5), new THREE.MeshBasicMaterial({ map: faceTex("neutral", O.skin), toneMapped: false }), head, 0, 0.3, 0.301);
+    this.face = mesh(new THREE.PlaneGeometry(AV ? 0.56 : 0.5, AV ? 0.56 : 0.5), new THREE.MeshBasicMaterial({ map: faceTex("neutral", O.skin), toneMapped: false }), head, 0, 0.3, 0.301);
     this.faceKind = "neutral";
     const HC = O.hairColor;
     const hair = (w, h, d, x, y, z, rx = 0, rz = 0) => { const m = mesh(roundedBox(w, h, d, Math.min(w, h, d) * 0.3), HC, head, x, y, z); m.rotation.set(rx, 0, rz); return m; };

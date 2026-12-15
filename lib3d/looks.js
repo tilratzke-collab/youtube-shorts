@@ -47,7 +47,7 @@ function fingerQuat(r, dir) {
 export class Looker {
   /** BlockChar with an optional square chin (jaw = 0 none .. 1 chiseled) and an index finger for mewing. */
   constructor(scene, o = {}) {
-    const ch = (this.ch = new B.BlockChar(scene, o));
+    const ch = (this.ch = new B.BlockChar(scene, { avatar: true, ...o }));
     this.root = ch.root; this.head = ch.head; this.body = ch.body; this.o = ch.o;
     ch.face.material = toon("#ffffff", { map: ch.face.material.map });          // face shades with the head under the warm light
     this.jaw = mesh(roundedBox(0.5, 0.2, 0.44, 0.07), toon(o.skin || B.SKINS[0], {}), ch.head, 0, 0.0, 0.07); ch.skinMats.push(this.jaw.material);
@@ -109,7 +109,7 @@ export function buildSet() {
   scene.fog = new THREE.Fog("#f0d2b0", 80, 360);
   scene.add(new THREE.HemisphereLight("#ffe9d0", "#6f7d55", 1.05));
   const sun = new THREE.DirectionalLight("#ffc98a", 3.1); scene.add(sun); scene.add(sun.target);
-  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
+  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.06;
   Object.assign(sun.shadow.camera, { left: -22, right: 22, top: 22, bottom: -22, near: 1, far: 160 }); sun.shadow.camera.updateProjectionMatrix();
   const fill = new THREE.DirectionalLight("#9cc4ff", 0.55); fill.position.set(40, 30, -50); scene.add(fill);
   const SUN_DIR = V3(-0.55, 0.42, 0.72).normalize().multiplyScalar(70);
@@ -174,7 +174,7 @@ const FACES = ["neutral", "mew", "mog", "happy", "cheer", "shock"];
 export class Crowd {
   constructor(scene, n, place, seed = 1) {
     this.n = n; const r = rng(seed); this.base = [];
-    const geo = { torso: roundedBox(0.72, 0.82, 0.4, 0.07), arm: roundedBox(0.26, 0.56, 0.3, 0.05), hand: roundedBox(0.25, 0.22, 0.27, 0.07), leg: roundedBox(0.3, 0.9, 0.34, 0.05), head: roundedBox(0.66, 0.62, 0.6, 0.12, 3), hair: roundedBox(0.7, 0.16, 0.64, 0.05), jaw: roundedBox(0.5, 0.2, 0.44, 0.07), finger: roundedBox(0.08, 0.24, 0.08, 0.035).translate(0, 0.12, 0), face: new THREE.PlaneGeometry(0.5, 0.5) };
+    const geo = { torso: roundedBox(0.66, 0.84, 0.38, 0.03), arm: roundedBox(0.34, 0.56, 0.37, 0.03), hand: roundedBox(0.33, 0.2, 0.36, 0.03), leg: roundedBox(0.33, 0.9, 0.38, 0.03), head: roundedBox(0.66, 0.62, 0.6, 0.12, 3), hair: roundedBox(0.7, 0.16, 0.64, 0.05), jaw: roundedBox(0.5, 0.2, 0.44, 0.07), finger: roundedBox(0.08, 0.24, 0.08, 0.035).translate(0, 0.12, 0), face: new THREE.PlaneGeometry(0.56, 0.56) };
     const im = (g, mat) => { const m = new THREE.InstancedMesh(g, mat, n); m.frustumCulled = false; scene.add(m); return m; };
     const white = () => toon("#ffffff", {});
     this.m = { torso: im(geo.torso, white()), armL: im(geo.arm, white()), armR: im(geo.arm, white()), handL: im(geo.hand, white()), handR: im(geo.hand, white()), legL: im(geo.leg, white()), legR: im(geo.leg, white()), head: im(geo.head, white()), hair: im(geo.hair, white()), jaw: im(geo.jaw, white()), finger: im(geo.finger, white()) };
@@ -191,7 +191,7 @@ export class Crowd {
     const O = () => new THREE.Object3D();
     const t = (this.t = { root: O(), body: O(), head: O(), armL: O(), armR: O(), legL: O(), legR: O(), jaw: O(), finger: O() });
     t.root.add(t.body); t.body.add(t.head, t.armL, t.armR, t.legL, t.legR); t.head.add(t.jaw); t.armR.add(t.finger);
-    t.armL.position.set(-0.5, 0.74, 0); t.armR.position.set(0.5, 0.74, 0); t.legL.position.set(-0.17, 0, 0); t.legR.position.set(0.17, 0, 0); t.head.position.y = 0.88; t.finger.position.set(0, -0.68, 0.02);
+    t.armL.position.set(-0.5, 0.74, 0); t.armR.position.set(0.5, 0.74, 0); t.legL.position.set(-0.165, 0, 0); t.legR.position.set(0.165, 0, 0); t.head.position.y = 0.88; t.finger.position.set(0, -0.68, 0.02);
     this.parts = { torso: [t.body, V3(0, 0.42, 0)], armL: [t.armL, V3(0, -0.22, 0)], armR: [t.armR, V3(0, -0.22, 0)], handL: [t.armL, V3(0, -0.6, 0)], handR: [t.armR, V3(0, -0.6, 0)], legL: [t.legL, V3(0, -0.45, 0)], legR: [t.legR, V3(0, -0.45, 0)], head: [t.head, V3(0, 0.3, 0)], hair: [t.head, V3(0, 0.66, -0.01)], jaw: [t.jaw, V3(0, 0, 0)], finger: [t.finger, V3(0, 0, 0)] };
     for (const f of FACES) this.parts["f_" + f] = [t.head, V3(0, 0.3, 0.302)];
     this._m = new THREE.Matrix4(); this._z = new THREE.Matrix4().makeScale(0, 0, 0);
