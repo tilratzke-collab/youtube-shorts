@@ -7,3 +7,8 @@ __pycache__/
 sonder/*/out/
 sonder/*/node_modules/
 .hyperframes/
+# 3D episodes: generated copies and audio (rebuild with tools3d/build.py; voices from work/ without new costs)
+episodes/*/assets/lib/
+episodes/*/assets/world.js
+episodes/*/assets/*.wav
+episodes/*/dbg.html

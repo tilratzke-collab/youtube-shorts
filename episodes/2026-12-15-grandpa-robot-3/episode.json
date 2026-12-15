@@ -1,0 +1,19 @@
+{
+  "title": "Grandpa vs. the Robot – Part 3",
+  "lang": "en",
+  "duration": 57.2,
+  "labels": [
+    ["l0", "PART 3", 0.2, 1.25, 300, "chip"],
+    ["l1", "NO BLUEPRINT", 1.31, 3.5, 330, "red"],
+    ["l2", "MAKER CLOSED 50 YEARS AGO", 3.6, 6.6, 330, "pillsm"],
+    ["l3", "1 TINY GEAR", 20.72, 22.3, 330, "slam"],
+    ["l4", "1 HOUR LATER", 27.5, 29.0, 330, "chip"],
+    ["l5", "TICK", 30.92, 31.6, 360, "slam left"],
+    ["l6", "TOCK", 31.68, 32.4, 360, "slam right"],
+    ["l7", "12:00", 32.78, 34.75, 330, "slam"],
+    ["l8", "30 YEARS", 34.81, 36.9, 330, "pill"],
+    ["l9", "CLOSED", 45.27, 47.5, 330, "red"],
+    ["l10", "APPRENTICE", 49.29, 50.55, 330, "pill blue"],
+    ["l11", "THE END", 53.6, 57.15, 340, "slam"]
+  ]
+}

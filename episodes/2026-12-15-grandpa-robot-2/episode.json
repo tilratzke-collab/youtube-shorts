@@ -1,0 +1,18 @@
+{
+  "title": "Grandpa vs. the Robot – Part 2",
+  "lang": "en",
+  "duration": 56.8,
+  "labels": [
+    ["l0", "PART 2", 0.2, 2.3, 300, "chip"],
+    ["l1", "ROUND 1", 13.32, 14.95, 330, "slam"],
+    ["l2", "ROBOT: 0:09", 15.3, 17.15, 330, "pill blue"],
+    ["l3", "GRANDPA: 4:00", 17.3, 18.9, 330, "pill"],
+    ["l4", "ROUND 2", 20.14, 21.7, 330, "slam"],
+    ["l5", "2 : 0", 30.5, 32.25, 330, "red"],
+    ["l6", "FINAL TASK", 34.42, 36.15, 330, "slam"],
+    ["l7", "STOPPED: 30 YEARS", 39.45, 41.4, 330, "pillsm"],
+    ["l8", "ERROR", 46.39, 48.8, 330, "red"],
+    ["l9", "FOLLOW FOR", 53.1, 56.75, 300, "pillsm"],
+    ["l10", "PART 3", 53.25, 56.75, 400, "slam"]
+  ]
+}

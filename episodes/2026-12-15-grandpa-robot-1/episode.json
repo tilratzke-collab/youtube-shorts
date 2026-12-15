@@ -1,0 +1,15 @@
+{
+  "title": "Grandpa vs. the Robot – Part 1",
+  "lang": "en",
+  "duration": 53.6,
+  "labels": [
+    ["l0", "PART 1", 0.2, 2.3, 300, "chip"],
+    ["l1", "50 YEARS", 2.43, 3.5, 330, "slam"],
+    ["l2", "6 ARMS", 12.77, 13.75, 330, "pill blue"],
+    ["l3", "3 SECONDS", 16.11, 17.05, 330, "slam"],
+    ["l4", "MAN vs MACHINE", 31.32, 32.6, 330, "slam"],
+    ["l5", "GOLDEN WRENCH", 33.85, 35.05, 330, "pill"],
+    ["l6", "FOLLOW FOR", 49.4, 53.55, 300, "pillsm"],
+    ["l7", "PART 2", 49.55, 53.55, 400, "slam"]
+  ]
+}

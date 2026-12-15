@@ -1,0 +1,46 @@
+<template>
+<style>
+  #root { position: absolute; inset: 0; pointer-events: none; }
+  .lbl { position: absolute; left: 0; width: 1080px; text-align: center; overflow: visible; }
+  .in { display: inline-block; font-family: Inter, sans-serif; font-weight: 900; color: #111; background: #fff; border: 8px solid #111; border-radius: 999px; padding: 14px 44px; font-size: 62px; box-shadow: 0 10px 0 #111; }
+  .slam .in { background: #ffd84a; font-size: 70px; transform: rotate(-3deg); }
+  .chip .in { font-size: 34px; padding: 8px 26px; border-width: 5px; box-shadow: 0 6px 0 #111; color: #444; letter-spacing: 2px; }
+  .red .in { background: #ff4a3d; color: #fff; font-size: 70px; }
+  .blue .in { background: #3fa7ff; color: #fff; }
+  .left { text-align: left; padding-left: 130px; }
+  .right { text-align: right; padding-right: 192px; }
+  .pillsm .in { font-size: 50px; padding: 10px 34px; }
+</style>
+<div id="root" data-composition-id="labels" data-width="1080" data-height="1920">
+  <div class="lbl clip chip" id="l0" data-start="0.2" data-duration="2.1" data-track-index="0" style="top:300px"><span class="in" id="l0-in">PART 1</span></div>
+  <div class="lbl clip slam" id="l1" data-start="2.43" data-duration="1.07" data-track-index="1" style="top:330px"><span class="in" id="l1-in">50 YEARS</span></div>
+  <div class="lbl clip pill blue" id="l2" data-start="12.77" data-duration="0.98" data-track-index="2" style="top:330px"><span class="in" id="l2-in">6 ARMS</span></div>
+  <div class="lbl clip slam" id="l3" data-start="16.11" data-duration="0.94" data-track-index="0" style="top:330px"><span class="in" id="l3-in">3 SECONDS</span></div>
+  <div class="lbl clip slam" id="l4" data-start="31.32" data-duration="1.28" data-track-index="1" style="top:330px"><span class="in" id="l4-in">MAN vs MACHINE</span></div>
+  <div class="lbl clip pill" id="l5" data-start="33.85" data-duration="1.2" data-track-index="2" style="top:330px"><span class="in" id="l5-in">GOLDEN WRENCH</span></div>
+  <div class="lbl clip pillsm" id="l6" data-start="49.4" data-duration="4.15" data-track-index="0" style="top:300px"><span class="in" id="l6-in">FOLLOW FOR</span></div>
+  <div class="lbl clip slam" id="l7" data-start="49.55" data-duration="4.0" data-track-index="1" style="top:400px"><span class="in" id="l7-in">PART 2</span></div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#l0-in", {scale: 0.3, opacity: 0}, {scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2.6)"}, 0.2);
+  tl.to("#l0-in", {scale: 0.85, opacity: 0, duration: 0.12, ease: "power2.in"}, 2.17);
+  tl.fromTo("#l1-in", {scale: 0.3, opacity: 0}, {scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2.6)"}, 2.43);
+  tl.to("#l1-in", {scale: 0.85, opacity: 0, duration: 0.12, ease: "power2.in"}, 3.37);
+  tl.fromTo("#l2-in", {scale: 0.3, opacity: 0}, {scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2.6)"}, 12.77);
+  tl.to("#l2-in", {scale: 0.85, opacity: 0, duration: 0.12, ease: "power2.in"}, 13.62);
+  tl.fromTo("#l3-in", {scale: 0.3, opacity: 0}, {scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2.6)"}, 16.11);
+  tl.to("#l3-in", {scale: 0.85, opacity: 0, duration: 0.12, ease: "power2.in"}, 16.92);
+  tl.fromTo("#l4-in", {scale: 0.3, opacity: 0}, {scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2.6)"}, 31.32);
+  tl.to("#l4-in", {scale: 0.85, opacity: 0, duration: 0.12, ease: "power2.in"}, 32.47);
+  tl.fromTo("#l5-in", {scale: 0.3, opacity: 0}, {scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2.6)"}, 33.85);
+  tl.to("#l5-in", {scale: 0.85, opacity: 0, duration: 0.12, ease: "power2.in"}, 34.92);
+  tl.fromTo("#l6-in", {scale: 0.3, opacity: 0}, {scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2.6)"}, 49.4);
+  tl.to("#l6-in", {scale: 0.85, opacity: 0, duration: 0.12, ease: "power2.in"}, 53.42);
+  tl.fromTo("#l7-in", {scale: 0.3, opacity: 0}, {scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2.6)"}, 49.55);
+  tl.to("#l7-in", {scale: 0.85, opacity: 0, duration: 0.12, ease: "power2.in"}, 53.42);
+  tl.to({}, {duration: 0.01}, 53.59);
+  window.__timelines["labels"] = tl;
+</script>
+</template>

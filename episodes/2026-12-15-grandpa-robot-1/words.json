@@ -1,0 +1,872 @@
+[
+{
+"id": "w0",
+"text": "My",
+"start": 0.25,
+"end": 0.384
+},
+{
+"id": "w1",
+"text": "grandpa",
+"start": 0.442,
+"end": 0.732
+},
+{
+"id": "w2",
+"text": "has",
+"start": 0.779,
+"end": 0.895
+},
+{
+"id": "w3",
+"text": "fixed",
+"start": 0.965,
+"end": 1.197
+},
+{
+"id": "w4",
+"text": "everything",
+"start": 1.278,
+"end": 1.696
+},
+{
+"id": "w5",
+"text": "in",
+"start": 1.731,
+"end": 1.777
+},
+{
+"id": "w6",
+"text": "our",
+"start": 1.824,
+"end": 1.928
+},
+{
+"id": "w7",
+"text": "town",
+"start": 1.975,
+"end": 2.195
+},
+{
+"id": "w8",
+"text": "for",
+"start": 2.242,
+"end": 2.358
+},
+{
+"id": "w9",
+"text": "fifty",
+"start": 2.428,
+"end": 2.706
+},
+{
+"id": "w10",
+"text": "years.",
+"start": 2.753,
+"end": 3.229
+},
+{
+"id": "w11",
+"text": "Toasters.",
+"start": 3.53,
+"end": 4.123
+},
+{
+"id": "w12",
+"text": "Bikes.",
+"start": 4.192,
+"end": 4.645
+},
+{
+"id": "w13",
+"text": "Cuckoo",
+"start": 4.715,
+"end": 4.993
+},
+{
+"id": "w14",
+"text": "clocks.",
+"start": 5.028,
+"end": 5.551
+},
+{
+"id": "w15",
+"text": "With",
+"start": 5.806,
+"end": 5.98
+},
+{
+"id": "w16",
+"text": "one",
+"start": 6.038,
+"end": 6.201
+},
+{
+"id": "w17",
+"text": "hammer,",
+"start": 6.247,
+"end": 6.69
+},
+{
+"id": "w18",
+"text": "one",
+"start": 6.794,
+"end": 6.968
+},
+{
+"id": "w19",
+"text": "pair",
+"start": 7.003,
+"end": 7.154
+},
+{
+"id": "w20",
+"text": "of",
+"start": 7.189,
+"end": 7.235
+},
+{
+"id": "w21",
+"text": "pliers,",
+"start": 7.27,
+"end": 7.816
+},
+{
+"id": "w22",
+"text": "and",
+"start": 7.839,
+"end": 7.978
+},
+{
+"id": "w23",
+"text": "a",
+"start": 8.025,
+"end": 8.048
+},
+{
+"id": "w24",
+"text": "lot",
+"start": 8.118,
+"end": 8.245
+},
+{
+"id": "w25",
+"text": "of",
+"start": 8.28,
+"end": 8.327
+},
+{
+"id": "w26",
+"text": "patience.",
+"start": 8.361,
+"end": 8.942
+},
+{
+"id": "w27",
+"text": "Then",
+"start": 9.212,
+"end": 9.386
+},
+{
+"id": "w28",
+"text": "a",
+"start": 9.444,
+"end": 9.467
+},
+{
+"id": "w29",
+"text": "new",
+"start": 9.537,
+"end": 9.665
+},
+{
+"id": "w30",
+"text": "shop",
+"start": 9.723,
+"end": 9.99
+},
+{
+"id": "w31",
+"text": "opened",
+"start": 10.059,
+"end": 10.303
+},
+{
+"id": "w32",
+"text": "across",
+"start": 10.326,
+"end": 10.617
+},
+{
+"id": "w33",
+"text": "the",
+"start": 10.652,
+"end": 10.721
+},
+{
+"id": "w34",
+"text": "street.",
+"start": 10.744,
+"end": 11.186
+},
+{
+"id": "w35",
+"text": "Inside:",
+"start": 11.457,
+"end": 11.968
+},
+{
+"id": "w36",
+"text": "a",
+"start": 12.015,
+"end": 12.061
+},
+{
+"id": "w37",
+"text": "robot.",
+"start": 12.131,
+"end": 12.572
+},
+{
+"id": "w38",
+"text": "Six",
+"start": 12.769,
+"end": 13.002
+},
+{
+"id": "w39",
+"text": "arms.",
+"start": 13.071,
+"end": 13.489
+},
+{
+"id": "w40",
+"text": "No",
+"start": 13.791,
+"end": 13.931
+},
+{
+"id": "w41",
+"text": "patience",
+"start": 14.0,
+"end": 14.372
+},
+{
+"id": "w42",
+"text": "needed.",
+"start": 14.418,
+"end": 14.848
+},
+{
+"id": "w43",
+"text": "It",
+"start": 15.103,
+"end": 15.219
+},
+{
+"id": "w44",
+"text": "fixed",
+"start": 15.266,
+"end": 15.475
+},
+{
+"id": "w45",
+"text": "a",
+"start": 15.521,
+"end": 15.544
+},
+{
+"id": "w46",
+"text": "toaster",
+"start": 15.602,
+"end": 15.974
+},
+{
+"id": "w47",
+"text": "in",
+"start": 16.02,
+"end": 16.079
+},
+{
+"id": "w48",
+"text": "three",
+"start": 16.113,
+"end": 16.311
+},
+{
+"id": "w49",
+"text": "seconds.",
+"start": 16.346,
+"end": 16.833
+},
+{
+"id": "w50",
+"text": "The",
+"start": 17.075,
+"end": 17.191
+},
+{
+"id": "w51",
+"text": "whole",
+"start": 17.238,
+"end": 17.447
+},
+{
+"id": "w52",
+"text": "town",
+"start": 17.481,
+"end": 17.69
+},
+{
+"id": "w53",
+"text": "lined",
+"start": 17.748,
+"end": 17.992
+},
+{
+"id": "w54",
+"text": "up.",
+"start": 18.05,
+"end": 18.34
+},
+{
+"id": "w55",
+"text": "Grandpa's",
+"start": 18.642,
+"end": 19.014
+},
+{
+"id": "w56",
+"text": "doorbell",
+"start": 19.049,
+"end": 19.362
+},
+{
+"id": "w57",
+"text": "stopped",
+"start": 19.397,
+"end": 19.664
+},
+{
+"id": "w58",
+"text": "ringing.",
+"start": 19.71,
+"end": 20.186
+},
+{
+"id": "w59",
+"text": "People",
+"start": 20.438,
+"end": 20.729
+},
+{
+"id": "w60",
+"text": "walked",
+"start": 20.763,
+"end": 20.967
+},
+{
+"id": "w61",
+"text": "past",
+"start": 21.002,
+"end": 21.269
+},
+{
+"id": "w62",
+"text": "his",
+"start": 21.327,
+"end": 21.432
+},
+{
+"id": "w63",
+"text": "window",
+"start": 21.501,
+"end": 21.768
+},
+{
+"id": "w64",
+"text": "and",
+"start": 21.815,
+"end": 21.896
+},
+{
+"id": "w65",
+"text": "laughed.",
+"start": 21.954,
+"end": 22.43
+},
+{
+"id": "w66",
+"text": "Look,",
+"start": 22.732,
+"end": 23.011
+},
+{
+"id": "w67",
+"text": "the",
+"start": 23.034,
+"end": 23.127
+},
+{
+"id": "w68",
+"text": "old",
+"start": 23.196,
+"end": 23.359
+},
+{
+"id": "w69",
+"text": "man",
+"start": 23.405,
+"end": 23.556
+},
+{
+"id": "w70",
+"text": "with",
+"start": 23.603,
+"end": 23.719
+},
+{
+"id": "w71",
+"text": "the",
+"start": 23.742,
+"end": 23.812
+},
+{
+"id": "w72",
+"text": "hammer.",
+"start": 23.87,
+"end": 24.357
+},
+{
+"id": "w73",
+"text": "I",
+"start": 24.54,
+"end": 24.586
+},
+{
+"id": "w74",
+"text": "stopped",
+"start": 24.656,
+"end": 24.923
+},
+{
+"id": "w75",
+"text": "walking",
+"start": 24.981,
+"end": 25.317
+},
+{
+"id": "w76",
+"text": "past",
+"start": 25.387,
+"end": 25.689
+},
+{
+"id": "w77",
+"text": "it",
+"start": 25.735,
+"end": 25.817
+},
+{
+"id": "w78",
+"text": "too.",
+"start": 25.851,
+"end": 26.258
+},
+{
+"id": "w79",
+"text": "I",
+"start": 26.478,
+"end": 26.524
+},
+{
+"id": "w80",
+"text": "was",
+"start": 26.594,
+"end": 26.699
+},
+{
+"id": "w81",
+"text": "embarrassed.",
+"start": 26.757,
+"end": 27.384
+},
+{
+"id": "w82",
+"text": "Then",
+"start": 27.623,
+"end": 27.774
+},
+{
+"id": "w83",
+"text": "a",
+"start": 27.821,
+"end": 27.844
+},
+{
+"id": "w84",
+"text": "poster",
+"start": 27.902,
+"end": 28.204
+},
+{
+"id": "w85",
+"text": "went",
+"start": 28.25,
+"end": 28.367
+},
+{
+"id": "w86",
+"text": "up",
+"start": 28.401,
+"end": 28.471
+},
+{
+"id": "w87",
+"text": "at",
+"start": 28.517,
+"end": 28.564
+},
+{
+"id": "w88",
+"text": "the",
+"start": 28.599,
+"end": 28.668
+},
+{
+"id": "w89",
+"text": "town",
+"start": 28.703,
+"end": 28.912
+},
+{
+"id": "w90",
+"text": "hall.",
+"start": 28.959,
+"end": 29.342
+},
+{
+"id": "w91",
+"text": "The",
+"start": 29.594,
+"end": 29.687
+},
+{
+"id": "w92",
+"text": "Great",
+"start": 29.745,
+"end": 29.942
+},
+{
+"id": "w93",
+"text": "Repair",
+"start": 30.0,
+"end": 30.313
+},
+{
+"id": "w94",
+"text": "Contest.",
+"start": 30.383,
+"end": 31.022
+},
+{
+"id": "w95",
+"text": "Man",
+"start": 31.318,
+"end": 31.504
+},
+{
+"id": "w96",
+"text": "against",
+"start": 31.55,
+"end": 31.817
+},
+{
+"id": "w97",
+"text": "machine.",
+"start": 31.875,
+"end": 32.398
+},
+{
+"id": "w98",
+"text": "First",
+"start": 32.674,
+"end": 32.964
+},
+{
+"id": "w99",
+"text": "prize:",
+"start": 33.022,
+"end": 33.545
+},
+{
+"id": "w100",
+"text": "the",
+"start": 33.847,
+"end": 33.951
+},
+{
+"id": "w101",
+"text": "golden",
+"start": 34.009,
+"end": 34.311
+},
+{
+"id": "w102",
+"text": "wrench.",
+"start": 34.346,
+"end": 34.845
+},
+{
+"id": "w103",
+"text": "The",
+"start": 35.101,
+"end": 35.217
+},
+{
+"id": "w104",
+"text": "robot",
+"start": 35.286,
+"end": 35.623
+},
+{
+"id": "w105",
+"text": "signed",
+"start": 35.693,
+"end": 35.936
+},
+{
+"id": "w106",
+"text": "up",
+"start": 35.971,
+"end": 36.064
+},
+{
+"id": "w107",
+"text": "first.",
+"start": 36.134,
+"end": 36.598
+},
+{
+"id": "w108",
+"text": "Nobody",
+"start": 36.958,
+"end": 37.283
+},
+{
+"id": "w109",
+"text": "else",
+"start": 37.341,
+"end": 37.492
+},
+{
+"id": "w110",
+"text": "dared.",
+"start": 37.539,
+"end": 37.98
+},
+{
+"id": "w111",
+"text": "Then",
+"start": 38.286,
+"end": 38.472
+},
+{
+"id": "w112",
+"text": "Grandpa",
+"start": 38.542,
+"end": 38.936
+},
+{
+"id": "w113",
+"text": "took",
+"start": 38.994,
+"end": 39.157
+},
+{
+"id": "w114",
+"text": "a",
+"start": 39.203,
+"end": 39.238
+},
+{
+"id": "w115",
+"text": "pen",
+"start": 39.296,
+"end": 39.598
+},
+{
+"id": "w116",
+"text": "and",
+"start": 39.73,
+"end": 39.851
+},
+{
+"id": "w117",
+"text": "wrote",
+"start": 39.898,
+"end": 40.107
+},
+{
+"id": "w118",
+"text": "his",
+"start": 40.13,
+"end": 40.211
+},
+{
+"id": "w119",
+"text": "name",
+"start": 40.258,
+"end": 40.409
+},
+{
+"id": "w120",
+"text": "at",
+"start": 40.432,
+"end": 40.49
+},
+{
+"id": "w121",
+"text": "the",
+"start": 40.525,
+"end": 40.595
+},
+{
+"id": "w122",
+"text": "bottom.",
+"start": 40.641,
+"end": 41.047
+},
+{
+"id": "w123",
+"text": "Right",
+"start": 41.407,
+"end": 41.721
+},
+{
+"id": "w124",
+"text": "under",
+"start": 41.79,
+"end": 41.976
+},
+{
+"id": "w125",
+"text": "the",
+"start": 42.023,
+"end": 42.092
+},
+{
+"id": "w126",
+"text": "robot.",
+"start": 42.162,
+"end": 42.684
+},
+{
+"id": "w127",
+"text": "The",
+"start": 42.946,
+"end": 43.086
+},
+{
+"id": "w128",
+"text": "whole",
+"start": 43.155,
+"end": 43.434
+},
+{
+"id": "w129",
+"text": "town",
+"start": 43.469,
+"end": 43.736
+},
+{
+"id": "w130",
+"text": "laughed",
+"start": 43.805,
+"end": 44.13
+},
+{
+"id": "w131",
+"text": "even",
+"start": 44.188,
+"end": 44.386
+},
+{
+"id": "w132",
+"text": "louder.",
+"start": 44.455,
+"end": 44.92
+},
+{
+"id": "w133",
+"text": "Grandpa",
+"start": 45.175,
+"end": 45.524
+},
+{
+"id": "w134",
+"text": "just",
+"start": 45.582,
+"end": 45.721
+},
+{
+"id": "w135",
+"text": "smiled",
+"start": 45.744,
+"end": 46.127
+},
+{
+"id": "w136",
+"text": "and",
+"start": 46.162,
+"end": 46.232
+},
+{
+"id": "w137",
+"text": "said:",
+"start": 46.29,
+"end": 46.661
+},
+{
+"id": "w138",
+"text": "Wait",
+"start": 46.801,
+"end": 47.01
+},
+{
+"id": "w139",
+"text": "and",
+"start": 47.045,
+"end": 47.126
+},
+{
+"id": "w140",
+"text": "see.",
+"start": 47.184,
+"end": 47.567
+},
+{
+"id": "w141",
+"text": "Part",
+"start": 47.837,
+"end": 48.116
+},
+{
+"id": "w142",
+"text": "two",
+"start": 48.174,
+"end": 48.464
+},
+{
+"id": "w143",
+"text": "is",
+"start": 48.626,
+"end": 48.789
+},
+{
+"id": "w144",
+"text": "coming.",
+"start": 48.859,
+"end": 49.34
+}
+]

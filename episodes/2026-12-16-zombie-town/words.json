@@ -1,0 +1,912 @@
+[
+{
+"id": "w0",
+"text": "In",
+"start": 0.309,
+"end": 0.33,
+"spk": "HERO"
+},
+{
+"id": "w1",
+"text": "this",
+"start": 0.394,
+"end": 0.65,
+"spk": "HERO"
+},
+{
+"id": "w2",
+"text": "town...",
+"start": 0.762,
+"end": 1.52,
+"spk": "HERO"
+},
+{
+"id": "w3",
+"text": "everyone",
+"start": 1.573,
+"end": 1.98,
+"spk": "HERO"
+},
+{
+"id": "w4",
+"text": "is",
+"start": 1.993,
+"end": 2.1,
+"spk": "HERO"
+},
+{
+"id": "w5",
+"text": "a",
+"start": 2.14,
+"end": 2.18,
+"spk": "HERO"
+},
+{
+"id": "w6",
+"text": "zombie.",
+"start": 2.271,
+"end": 2.65,
+"spk": "HERO"
+},
+{
+"id": "w7",
+"text": "Except",
+"start": 3.127,
+"end": 3.23,
+"spk": "HERO"
+},
+{
+"id": "w8",
+"text": "me.",
+"start": 3.363,
+"end": 3.35,
+"spk": "HERO"
+},
+{
+"id": "w9",
+"text": "And",
+"start": 5.076,
+"end": 5.1,
+"spk": "HERO"
+},
+{
+"id": "w10",
+"text": "they",
+"start": 5.132,
+"end": 5.26,
+"spk": "HERO"
+},
+{
+"id": "w11",
+"text": "don't",
+"start": 5.28,
+"end": 5.42,
+"spk": "HERO"
+},
+{
+"id": "w12",
+"text": "bite.",
+"start": 5.5,
+"end": 5.9,
+"spk": "HERO"
+},
+{
+"id": "w13",
+"text": "They",
+"start": 5.964,
+"end": 6.22,
+"spk": "HERO"
+},
+{
+"id": "w14",
+"text": "DANCE!",
+"start": 6.34,
+"end": 7.18,
+"spk": "HERO"
+},
+{
+"id": "w15",
+"text": "It",
+"start": 7.519,
+"end": 7.54,
+"spk": "HERO"
+},
+{
+"id": "w16",
+"text": "all",
+"start": 7.64,
+"end": 7.94,
+"spk": "HERO"
+},
+{
+"id": "w17",
+"text": "started",
+"start": 8.03,
+"end": 8.66,
+"spk": "HERO"
+},
+{
+"id": "w18",
+"text": "with",
+"start": 8.692,
+"end": 8.82,
+"spk": "HERO"
+},
+{
+"id": "w19",
+"text": "him.",
+"start": 8.94,
+"end": 9.37,
+"spk": "HERO"
+},
+{
+"id": "w20",
+"text": "Hold",
+"start": 10.13,
+"end": 11.41,
+"spk": "DOC"
+},
+{
+"id": "w21",
+"text": "still!",
+"start": 11.503,
+"end": 12.19,
+"spk": "DOC"
+},
+{
+"id": "w22",
+"text": "One",
+"start": 12.28,
+"end": 12.61,
+"spk": "DOC"
+},
+{
+"id": "w23",
+"text": "little",
+"start": 12.656,
+"end": 12.93,
+"spk": "DOC"
+},
+{
+"id": "w24",
+"text": "shot,",
+"start": 13.01,
+"end": 13.65,
+"spk": "DOC"
+},
+{
+"id": "w25",
+"text": "and",
+"start": 13.71,
+"end": 13.89,
+"spk": "DOC"
+},
+{
+"id": "w26",
+"text": "you",
+"start": 13.95,
+"end": 14.13,
+"spk": "DOC"
+},
+{
+"id": "w27",
+"text": "dance",
+"start": 14.237,
+"end": 14.77,
+"spk": "DOC"
+},
+{
+"id": "w28",
+"text": "forever!",
+"start": 14.89,
+"end": 16.01,
+"spk": "DOC"
+},
+{
+"id": "w29",
+"text": "He",
+"start": 16.31,
+"end": 16.33,
+"spk": "HERO"
+},
+{
+"id": "w30",
+"text": "got",
+"start": 16.39,
+"end": 16.57,
+"spk": "HERO"
+},
+{
+"id": "w31",
+"text": "my",
+"start": 16.65,
+"end": 16.81,
+"spk": "HERO"
+},
+{
+"id": "w32",
+"text": "neighbors.",
+"start": 16.874,
+"end": 17.66,
+"spk": "HERO"
+},
+{
+"id": "w33",
+"text": "My",
+"start": 17.663,
+"end": 17.85,
+"spk": "HERO"
+},
+{
+"id": "w34",
+"text": "teacher.",
+"start": 17.94,
+"end": 18.8,
+"spk": "HERO"
+},
+{
+"id": "w35",
+"text": "Even",
+"start": 18.828,
+"end": 19.18,
+"spk": "HERO"
+},
+{
+"id": "w36",
+"text": "my",
+"start": 19.26,
+"end": 19.42,
+"spk": "HERO"
+},
+{
+"id": "w37",
+"text": "mom.",
+"start": 19.54,
+"end": 20.14,
+"spk": "HERO"
+},
+{
+"id": "w38",
+"text": "But",
+"start": 20.515,
+"end": 20.53,
+"spk": "HERO"
+},
+{
+"id": "w39",
+"text": "when",
+"start": 20.562,
+"end": 20.69,
+"spk": "HERO"
+},
+{
+"id": "w40",
+"text": "he",
+"start": 20.77,
+"end": 20.93,
+"spk": "HERO"
+},
+{
+"id": "w41",
+"text": "came",
+"start": 20.994,
+"end": 21.25,
+"spk": "HERO"
+},
+{
+"id": "w42",
+"text": "for",
+"start": 21.29,
+"end": 21.41,
+"spk": "HERO"
+},
+{
+"id": "w43",
+"text": "me...",
+"start": 21.517,
+"end": 22.22,
+"spk": "HERO"
+},
+{
+"id": "w44",
+"text": "I",
+"start": 22.26,
+"end": 22.3,
+"spk": "HERO"
+},
+{
+"id": "w45",
+"text": "fought",
+"start": 22.346,
+"end": 22.62,
+"spk": "HERO"
+},
+{
+"id": "w46",
+"text": "back!",
+"start": 22.732,
+"end": 23.26,
+"spk": "HERO"
+},
+{
+"id": "w47",
+"text": "Impossible!",
+"start": 24.075,
+"end": 24.3,
+"spk": "DOC"
+},
+{
+"id": "w48",
+"text": "Why",
+"start": 24.48,
+"end": 24.84,
+"spk": "DOC"
+},
+{
+"id": "w49",
+"text": "won't",
+"start": 24.88,
+"end": 25.08,
+"spk": "DOC"
+},
+{
+"id": "w50",
+"text": "it",
+"start": 25.133,
+"end": 25.24,
+"spk": "DOC"
+},
+{
+"id": "w51",
+"text": "work?!",
+"start": 25.352,
+"end": 25.88,
+"spk": "DOC"
+},
+{
+"id": "w52",
+"text": "Because",
+"start": 26.27,
+"end": 26.34,
+"spk": "HERO"
+},
+{
+"id": "w53",
+"text": "I'm",
+"start": 26.46,
+"end": 26.66,
+"spk": "HERO"
+},
+{
+"id": "w54",
+"text": "the",
+"start": 26.7,
+"end": 26.82,
+"spk": "HERO"
+},
+{
+"id": "w55",
+"text": "strongest",
+"start": 26.868,
+"end": 27.3,
+"spk": "HERO"
+},
+{
+"id": "w56",
+"text": "guy",
+"start": 27.38,
+"end": 27.62,
+"spk": "HERO"
+},
+{
+"id": "w57",
+"text": "in",
+"start": 27.673,
+"end": 27.78,
+"spk": "HERO"
+},
+{
+"id": "w58",
+"text": "town.",
+"start": 27.86,
+"end": 28.38,
+"spk": "HERO"
+},
+{
+"id": "w59",
+"text": "And",
+"start": 28.38,
+"end": 28.58,
+"spk": "HERO"
+},
+{
+"id": "w60",
+"text": "I've",
+"start": 28.7,
+"end": 28.98,
+"spk": "HERO"
+},
+{
+"id": "w61",
+"text": "got",
+"start": 29.04,
+"end": 29.22,
+"spk": "HERO"
+},
+{
+"id": "w62",
+"text": "the",
+"start": 29.24,
+"end": 29.3,
+"spk": "HERO"
+},
+{
+"id": "w63",
+"text": "antidote.",
+"start": 29.38,
+"end": 30.02,
+"spk": "HERO"
+},
+{
+"id": "w64",
+"text": "Then",
+"start": 30.456,
+"end": 30.52,
+"spk": "DOC"
+},
+{
+"id": "w65",
+"text": "dance,",
+"start": 30.613,
+"end": 31.32,
+"spk": "DOC"
+},
+{
+"id": "w66",
+"text": "boy!",
+"start": 31.38,
+"end": 31.64,
+"spk": "DOC"
+},
+{
+"id": "w67",
+"text": "Against",
+"start": 31.75,
+"end": 32.44,
+"spk": "DOC"
+},
+{
+"id": "w68",
+"text": "my",
+"start": 32.547,
+"end": 32.76,
+"spk": "DOC"
+},
+{
+"id": "w69",
+"text": "whole",
+"start": 32.84,
+"end": 33.24,
+"spk": "DOC"
+},
+{
+"id": "w70",
+"text": "army!",
+"start": 33.352,
+"end": 33.96,
+"spk": "DOC"
+},
+{
+"id": "w71",
+"text": "A",
+"start": 34.28,
+"end": 34.29,
+"spk": "HERO"
+},
+{
+"id": "w72",
+"text": "thousand",
+"start": 34.343,
+"end": 34.77,
+"spk": "HERO"
+},
+{
+"id": "w73",
+"text": "zombies.",
+"start": 34.84,
+"end": 35.41,
+"spk": "HERO"
+},
+{
+"id": "w74",
+"text": "One",
+"start": 35.58,
+"end": 35.83,
+"spk": "HERO"
+},
+{
+"id": "w75",
+"text": "of",
+"start": 35.883,
+"end": 35.99,
+"spk": "HERO"
+},
+{
+"id": "w76",
+"text": "me.",
+"start": 36.123,
+"end": 36.39,
+"spk": "HERO"
+},
+{
+"id": "w77",
+"text": "Let's",
+"start": 36.835,
+"end": 36.96,
+"spk": "HERO"
+},
+{
+"id": "w78",
+"text": "dance.",
+"start": 37.053,
+"end": 37.6,
+"spk": "HERO"
+},
+{
+"id": "w79",
+"text": "They",
+"start": 38.414,
+"end": 38.44,
+"spk": "HERO"
+},
+{
+"id": "w80",
+"text": "moonwalked.",
+"start": 38.504,
+"end": 39.36,
+"spk": "HERO"
+},
+{
+"id": "w81",
+"text": "I",
+"start": 39.46,
+"end": 39.56,
+"spk": "HERO"
+},
+{
+"id": "w82",
+"text": "backflipped.",
+"start": 39.656,
+"end": 40.44,
+"spk": "HERO"
+},
+{
+"id": "w83",
+"text": "They",
+"start": 40.488,
+"end": 40.68,
+"spk": "HERO"
+},
+{
+"id": "w84",
+"text": "did",
+"start": 40.72,
+"end": 40.84,
+"spk": "HERO"
+},
+{
+"id": "w85",
+"text": "the",
+"start": 40.86,
+"end": 40.92,
+"spk": "HERO"
+},
+{
+"id": "w86",
+"text": "worm.",
+"start": 41.0,
+"end": 41.4,
+"spk": "HERO"
+},
+{
+"id": "w87",
+"text": "I",
+"start": 41.6,
+"end": 41.8,
+"spk": "HERO"
+},
+{
+"id": "w88",
+"text": "did",
+"start": 41.86,
+"end": 42.04,
+"spk": "HERO"
+},
+{
+"id": "w89",
+"text": "it",
+"start": 42.067,
+"end": 42.12,
+"spk": "HERO"
+},
+{
+"id": "w90",
+"text": "BACKWARDS.",
+"start": 42.264,
+"end": 43.61,
+"spk": "HERO"
+},
+{
+"id": "w91",
+"text": "Nobody",
+"start": 44.643,
+"end": 45.26,
+"spk": "DOC"
+},
+{
+"id": "w92",
+"text": "beats",
+"start": 45.313,
+"end": 45.58,
+"spk": "DOC"
+},
+{
+"id": "w93",
+"text": "my",
+"start": 45.713,
+"end": 45.98,
+"spk": "DOC"
+},
+{
+"id": "w94",
+"text": "moves!",
+"start": 46.073,
+"end": 46.62,
+"spk": "DOC"
+},
+{
+"id": "w95",
+"text": "So",
+"start": 47.147,
+"end": 47.16,
+"spk": "HERO"
+},
+{
+"id": "w96",
+"text": "I",
+"start": 47.28,
+"end": 47.4,
+"spk": "HERO"
+},
+{
+"id": "w97",
+"text": "dropped",
+"start": 47.45,
+"end": 47.8,
+"spk": "HERO"
+},
+{
+"id": "w98",
+"text": "the",
+"start": 47.84,
+"end": 47.96,
+"spk": "HERO"
+},
+{
+"id": "w99",
+"text": "antidote...",
+"start": 48.04,
+"end": 49.03,
+"spk": "HERO"
+},
+{
+"id": "w100",
+"text": "right",
+"start": 49.07,
+"end": 49.27,
+"spk": "HERO"
+},
+{
+"id": "w101",
+"text": "on",
+"start": 49.323,
+"end": 49.43,
+"spk": "HERO"
+},
+{
+"id": "w102",
+"text": "the",
+"start": 49.47,
+"end": 49.59,
+"spk": "HERO"
+},
+{
+"id": "w103",
+"text": "beat!",
+"start": 49.67,
+"end": 50.15,
+"spk": "HERO"
+},
+{
+"id": "w104",
+"text": "They",
+"start": 51.028,
+"end": 51.06,
+"spk": "HERO"
+},
+{
+"id": "w105",
+"text": "stopped.",
+"start": 51.14,
+"end": 51.89,
+"spk": "HERO"
+},
+{
+"id": "w106",
+"text": "They",
+"start": 51.89,
+"end": 52.05,
+"spk": "HERO"
+},
+{
+"id": "w107",
+"text": "blinked.",
+"start": 52.13,
+"end": 52.69,
+"spk": "HERO"
+},
+{
+"id": "w108",
+"text": "They",
+"start": 52.88,
+"end": 53.06,
+"spk": "HERO"
+},
+{
+"id": "w109",
+"text": "were",
+"start": 53.076,
+"end": 53.14,
+"spk": "HERO"
+},
+{
+"id": "w110",
+"text": "human",
+"start": 53.207,
+"end": 53.54,
+"spk": "HERO"
+},
+{
+"id": "w111",
+"text": "again!",
+"start": 53.607,
+"end": 54.1,
+"spk": "HERO"
+},
+{
+"id": "w112",
+"text": "Even",
+"start": 55.099,
+"end": 55.27,
+"spk": "HERO"
+},
+{
+"id": "w113",
+"text": "Mom.",
+"start": 55.35,
+"end": 55.67,
+"spk": "HERO"
+},
+{
+"id": "w114",
+"text": "Even",
+"start": 55.718,
+"end": 55.91,
+"spk": "HERO"
+},
+{
+"id": "w115",
+"text": "the",
+"start": 55.93,
+"end": 55.99,
+"spk": "HERO"
+},
+{
+"id": "w116",
+"text": "Doctor!",
+"start": 56.059,
+"end": 56.63,
+"spk": "HERO"
+},
+{
+"id": "w117",
+"text": "Now",
+"start": 56.99,
+"end": 57.23,
+"spk": "HERO"
+},
+{
+"id": "w118",
+"text": "everyone",
+"start": 57.274,
+"end": 57.63,
+"spk": "HERO"
+},
+{
+"id": "w119",
+"text": "in",
+"start": 57.657,
+"end": 57.71,
+"spk": "HERO"
+},
+{
+"id": "w120",
+"text": "this",
+"start": 57.742,
+"end": 57.87,
+"spk": "HERO"
+},
+{
+"id": "w121",
+"text": "town",
+"start": 57.934,
+"end": 58.19,
+"spk": "HERO"
+},
+{
+"id": "w122",
+"text": "dances...",
+"start": 58.27,
+"end": 59.07,
+"spk": "HERO"
+},
+{
+"id": "w123",
+"text": "because",
+"start": 59.1,
+"end": 59.31,
+"spk": "HERO"
+},
+{
+"id": "w124",
+"text": "they",
+"start": 59.342,
+"end": 59.47,
+"spk": "HERO"
+},
+{
+"id": "w125",
+"text": "want",
+"start": 59.502,
+"end": 59.63,
+"spk": "HERO"
+},
+{
+"id": "w126",
+"text": "to.",
+"start": 59.71,
+"end": 59.95,
+"spk": "HERO"
+},
+{
+"id": "w127",
+"text": "Well...",
+"start": 60.61,
+"end": 60.77,
+"spk": "HERO"
+},
+{
+"id": "w128",
+"text": "almost",
+"start": 60.93,
+"end": 61.43,
+"spk": "HERO"
+},
+{
+"id": "w129",
+"text": "everyone.",
+"start": 61.483,
+"end": 62.07,
+"spk": "HERO"
+}
+]

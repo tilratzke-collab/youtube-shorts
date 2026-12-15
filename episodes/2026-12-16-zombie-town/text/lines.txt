@@ -1,0 +1,19 @@
+# SPEAKER | pause after (s) | text   (tags in [brackets] are ElevenLabs v3 delivery cues, not spoken)
+HERO | 0.15 | [whispers] In this town... everyone is a zombie.
+HERO | 1.1 | [scared] Except me.
+HERO | 0.3 | [excited] And they don't bite. They DANCE!
+HERO | 0.2 | [angry] It all started with him.
+DOC | 0.3 | [evil laugh] Hold still! One little shot, and you dance forever!
+HERO | 0.35 | [sad] He got my neighbors. My teacher. Even my mom.
+HERO | 0.25 | [shouting] But when he came for me... I fought back!
+DOC | 0.25 | [shocked] Impossible! Why won't it work?!
+HERO | 0.3 | [proud] Because I'm the strongest guy in town. And I've got the antidote.
+DOC | 0.3 | [furious] Then dance, boy! Against my whole army!
+HERO | 0.6 | [nervous] A thousand zombies. One of me. [determined] Let's dance.
+HERO | 0.3 | [excited] They moonwalked. I backflipped. They did the worm. I did it BACKWARDS.
+DOC | 0.25 | [laughs] Nobody beats my moves!
+HERO | 0.8 | [shouting] So I dropped the antidote... right on the beat!
+HERO | 0.3 | [amazed] They stopped. They blinked. They were human again!
+HERO | 0.3 | [laughing] Even Mom. Even the Doctor!
+HERO | 0.4 | [warm] Now everyone in this town dances... because they want to.
+HERO | 0.0 | [whispers] Well... almost everyone.
