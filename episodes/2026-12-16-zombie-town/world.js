@@ -14,7 +14,7 @@ const { scene, H } = buildSet();
 const C = cast(scene);
 const { hero, doc, giant: blockGiant, mom, teacher, nb1, nb2, victim, last, extras: X } = C;
 blockGiant.root.visible = false; blockGiant.root.position.set(0, -500, 0);
-const giant = new ZombieMonster(scene, { scale: 1.8, seed: 5 });   // the furry zombie cyclops (realistic look)
+const giant = new ZombieMonster(scene, { scale: 1.8, seed: 5, fur: 0.65 });   // the furry zombie cyclops (realistic look)
 const S = { town: scene };
 
 // ---------------------------------------------------------------- key times (from the voice)
