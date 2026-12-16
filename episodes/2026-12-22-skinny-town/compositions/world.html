@@ -1,0 +1,18 @@
+<template>
+<style>
+  #root { position: absolute; inset: 0; }
+  #world-canvas { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+</style>
+<div id="root" data-composition-id="world" data-width="1080" data-height="1920">
+  <canvas id="world-canvas" width="1080" height="1920"></canvas>
+</div>
+<script>
+  window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+  window.__worldT = 0;
+  window.__hf.buildReady["world"] = new Promise((r) => { window.__worldResolve = r; });
+  window.addEventListener("hf-seek", (e) => { window.__worldT = e.detail.time; if (window.__worldRender) window.__worldRender(e.detail.time); });
+  window.__timelines = window.__timelines || {};
+  window.__timelines["world"] = gsap.timeline({ paused: true }).to({}, { duration: 47.5 }, 0);
+</script>
+<script type="module" src="./assets/world.js"></script>
+</template>

@@ -59,7 +59,7 @@ export function createHUD() {
 }
 
 /** Render loop with pose-before-camera, punch-ins, whip pans, motion blur and the HUD. */
-export function run2({ renderer, cam, S, SH: SH0, DUR, pose, look = () => ({}), punch = 0.12, insert = null }) {
+export function run2({ renderer, cam, S, SH: SH0, DUR, pose, look = () => ({}), punch = 0.12, insert = null, post = null }) {
   // insert = {at, len, SH}: an extra stretch of `len` s at story time `at` (e.g. a music-only dance break) with its own shots;
   // story time after it is shifted back by `len`, and window.__brk is true while it plays.
   let SH = SH0;
@@ -80,7 +80,7 @@ export function run2({ renderer, cam, S, SH: SH0, DUR, pose, look = () => ({}), 
     // camera (same easing as B.director)
     const u = B.eio((t - s[0]) / Math.max(0.01, t1 - s[0]));
     const f0 = s[2](t), f1 = s[3] ? s[3](t) : f0, l0 = s[4](t), l1 = s[5] ? s[5](t) : l0;
-    cam.position.copy(f0).lerp(f1, u); cam.lookAt(l0.clone().lerp(l1, u));
+    cam.position.copy(f0).lerp(f1, u); const lk = l0.clone().lerp(l1, u); cam.lookAt(lk); cam.userData.focus = cam.position.distanceTo(lk);
     const pu = seg(t, s[0], s[0] + 0.3), pk = o.punch ?? punch;
     cam.fov = s[1] * (1 - pk + pk * eout(pu)); cam.updateProjectionMatrix();
     if (o.whip) { const w = seg(t, s[0], s[0] + 0.22); if (w < 1) cam.rotateY(o.whip * 0.5 * (1 - eout(w))); }
@@ -106,7 +106,7 @@ export function run2({ renderer, cam, S, SH: SH0, DUR, pose, look = () => ({}), 
       const ti = n > 1 ? Math.max(SH[si][0], t - (blur.span * i) / (n - 1)) : t;   // never blend across a cut
       const Li = i === 0 ? L : { ...look(ti), shake: L.shake };
       sc = frame(ti, Li);
-      renderer.setRenderTarget(rtA); renderer.render(S[sc], cam);
+      if (post) post(S[sc], cam, rtA, Li); else { renderer.setRenderTarget(rtA); renderer.render(S[sc], cam); }
       renderer.setRenderTarget(rtAcc); renderer.autoClear = false; qm.opacity = 1 / (i + 1); renderer.render(qs, qc); renderer.autoClear = true;
     }
     renderer.setRenderTarget(null); renderer.render(os, qc);

@@ -1,0 +1,104 @@
+[
+ {
+  "spk": "HERO",
+  "start": 0.25,
+  "end": 3.28,
+  "text": "[ex=1.2] In this town, everyone is skinny. Except... me!"
+ },
+ {
+  "spk": "HERO",
+  "start": 3.78,
+  "end": 5.64,
+  "text": "[ex=1.1] My neighbor turned sideways... and disappeared."
+ },
+ {
+  "spk": "HERO",
+  "start": 6.34,
+  "end": 8.82,
+  "text": "[ex=1.1] My mom's jeans? I wear them as a sock."
+ },
+ {
+  "spk": "HERO",
+  "start": 9.42,
+  "end": 11.62,
+  "text": "[ex=1.1] My teacher hides behind a lamp post. Completely."
+ },
+ {
+  "spk": "HERO",
+  "start": 12.42,
+  "end": 14.83,
+  "text": "[ex=1.2] Every morning, the whole town goes jogging."
+ },
+ {
+  "spk": "TOWN",
+  "start": 15.03,
+  "end": 16.45,
+  "text": "[ex=0.9] Huss! Huss! Huss!"
+ },
+ {
+  "spk": "HERO",
+  "start": 16.95,
+  "end": 18.06,
+  "text": "[ex=0.8] So I tried it too."
+ },
+ {
+  "spk": "HERO",
+  "start": 18.26,
+  "end": 19.87,
+  "text": "[ex=0.6] Huss... huss... huss."
+ },
+ {
+  "spk": "HERO",
+  "start": 20.27,
+  "end": 22.8,
+  "text": "[ex=1.1] I made it to the mailbox. Then I needed a nap."
+ },
+ {
+  "spk": "HERO",
+  "start": 23.6,
+  "end": 25.25,
+  "text": "[ex=0.8] But then... the big wind came."
+ },
+ {
+  "spk": "HERO",
+  "start": 25.65,
+  "end": 27.87,
+  "text": "[ex=1.1] And this town? Weighs nothing."
+ },
+ {
+  "spk": "HERO",
+  "start": 28.37,
+  "end": 32.57,
+  "text": "[ex=1.3] Mom flew. My teacher flew. The mailman flew with all his letters!"
+ },
+ {
+  "spk": "HERO",
+  "start": 32.97,
+  "end": 34.96,
+  "text": "[ex=1.1] Everyone was blowing away... except me."
+ },
+ {
+  "spk": "HERO",
+  "start": 35.26,
+  "end": 36.28,
+  "text": "[ex=0.75] Grab on, everybody!"
+ },
+ {
+  "spk": "HERO",
+  "start": 36.68,
+  "end": 38.42,
+  "text": "[ex=0.9] I held the whole town like balloons."
+ },
+ {
+  "spk": "HERO",
+  "start": 38.92,
+  "end": 41.28,
+  "text": "[ex=1.0] Now, every windy day, they all hold on to me."
+ },
+ {
+  "spk": "HERO",
+  "start": 41.78,
+  "end": 44.09,
+  "text": "[ex=1.1] And for the first time... they share their snacks."
+ }
+]

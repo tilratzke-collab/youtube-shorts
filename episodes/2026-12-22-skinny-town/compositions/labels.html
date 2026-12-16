@@ -1,0 +1,24 @@
+<template>
+<style>
+  #root { position: absolute; inset: 0; pointer-events: none; }
+  .lbl { position: absolute; left: 0; width: 1080px; text-align: center; overflow: visible; }
+  .in { display: inline-block; font-family: Inter, sans-serif; font-weight: 900; color: #111; background: #fff; border: 8px solid #111; border-radius: 999px; padding: 14px 44px; font-size: 62px; box-shadow: 0 10px 0 #111; }
+  .slam .in { background: #ffd84a; font-size: 70px; transform: rotate(-3deg); }
+  .chip .in { font-size: 34px; padding: 8px 26px; border-width: 5px; box-shadow: 0 6px 0 #111; color: #444; letter-spacing: 2px; }
+  .red .in { background: #ff4a3d; color: #fff; font-size: 70px; }
+  .blue .in { background: #3fa7ff; color: #fff; }
+  .left { text-align: left; padding-left: 130px; }
+  .right { text-align: right; padding-right: 192px; }
+  .pillsm .in { font-size: 50px; padding: 10px 34px; }
+</style>
+<div id="root" data-composition-id="labels" data-width="1080" data-height="1920">
+
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true });
+  
+  tl.to({}, {duration: 0.01}, 47.49);
+  window.__timelines["labels"] = tl;
+</script>
+</template>
