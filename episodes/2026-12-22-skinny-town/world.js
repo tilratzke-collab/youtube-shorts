@@ -29,7 +29,7 @@ const END_ME = we("ME"), END_NAP = we("nap"), END_SNACKS = we("snacks");
 
 // ---------------------------------------------------------------- places
 const HERO = V3(0, 0, 22);                    // hook + home street
-const NB = V3(-1.6, 0, 22);                   // neighbour stands next to the hero
+const NB = V3(-1.45, 0, 22);                   // neighbour stands next to the hero
 const MOM = V3(5.4, 0, 6), TEACH_LAMP = V3(-5.2, 0, -6);
 const RUN0 = V3(1.5, 0, -18), MAILBOX = V3(1.5, 0, -22.5);   // the hero's jog: 4.5 m, then a nap
 const WINDP = V3(0, 0, -40);                  // the storm scene
@@ -63,8 +63,8 @@ const sock = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.19, 0.42, 18), mat
 const sockSeam = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.025, 6, 18), mat("#d8b04a", 0.4)); sockSeam.rotation.x = PI / 2; sockSeam.position.y = 0.2; sock.add(sockSeam);
 // lamp post the teacher hides behind (wider than she is)
 const lamp = new THREE.Group(); scene.add(lamp); lamp.position.copy(TEACH_LAMP);
-B.mesh(new THREE.CylinderGeometry(0.29, 0.31, 4.2, 18), mat("#2b2f3a", 0.4), lamp, 0, 2.1, 0);
-B.mesh(new THREE.CylinderGeometry(0.4, 0.46, 0.35, 18), mat("#2b2f3a", 0.4), lamp, 0, 0.17, 0);
+B.mesh(new THREE.CylinderGeometry(0.29, 0.31, 4.2, 18), mat("#4a5263", 0.35), lamp, 0, 2.1, 0);
+B.mesh(new THREE.CylinderGeometry(0.4, 0.46, 0.35, 18), mat("#4a5263", 0.35), lamp, 0, 0.17, 0);
 B.mesh(new THREE.SphereGeometry(0.4, 16, 12), new THREE.MeshStandardMaterial({ color: "#fff3c2", emissive: "#ffe9a8", emissiveIntensity: 1.6 }), lamp, 0, 4.35, 0);
 // mailbox at the end of the hero's jog
 const mbox = new THREE.Group(); scene.add(mbox); mbox.position.copy(MAILBOX);
@@ -101,6 +101,7 @@ for (const h of huss) h.scale.set(3, 1.5, 1);
 const zz = B.marker(scene, "Z", { color: "#ffffff", size: 0.5 });
 const poof = new THREE.Mesh(new THREE.IcosahedronGeometry(0.5, 2), new THREE.MeshStandardMaterial({ color: "#ffffff", transparent: true, roughness: 1 })); scene.add(poof); poof.visible = false;
 scene.traverse((o) => { if (o.isMesh && o.geometry.parameters && o.geometry.parameters.width === 1.4 && o.geometry.parameters.height > 50) o.visible = false; });   // no red carpet in this town
+for (const g of [H.stage, H.school, H.breakfast]) if (g) g.visible = false;
 softify(scene);
 shadows(scene);
 
@@ -129,6 +130,7 @@ function pose(t) {
     town.forEach((ch, i) => {
       const s = STROLL[i], z = s.z + s.dir * ((t * 1.1 + s.ph) % 14 - 7);
       const look = between(t, T.except + 0.1, T.neighbor) ? { face: "shock", head: [0, 0] } : { face: "neutral" };
+      if (t >= T.neighbor && z > 12) { hide(ch); return; }
       const turn = between(t, T.except + 0.1, T.neighbor) ? Math.atan2(HERO.x - s.x, HERO.z - z) : s.dir > 0 ? 0 : PI;
       put(ch, V3(s.x, 0, z), turn, between(t, T.except + 0.1, T.neighbor) ? { ...breathe(t, i), ...look } : { ...walk(t + s.ph, 0.8, 0.5), ...look });
     });
@@ -146,14 +148,14 @@ function pose(t) {
   } else nb.root.scale.set(1, 1, 1);
   // ---------------- mom's jeans -> hero's sock
   if (between(t, T.mom, T.teacher)) {
-    put(mom, MOM, -0.5, { ...breathe(t), face: "happy", r: [1.5, 0.1], show: { jeans: true }, head: [0.3, 0] });
-    put(hero, MOM.clone().add(V3(-1.9, 0, 0.6)), 0.6, t < T.wear ? { ...heroIdle(t), face: "worried", head: [0.4, 0] } : { ...heroIdle(t), face: t >= T.sock ? "proud" : "smug", rl: 0.9, lean: -0.15, l: [0.3, 0.7], r: [0.3, 0.7] });
+    put(mom, MOM, -0.45, { ...breathe(t), face: "happy", r: [1.35, 0.55], show: { jeans: true }, head: [0.3, 0] });
+    put(hero, MOM.clone().add(V3(-1.7, 0, 0.3)), 0.45, t < T.wear ? { ...heroIdle(t), face: "worried", head: [0.4, 0] } : { ...heroIdle(t), face: t >= T.sock ? "proud" : "smug", rl: 0.9, lean: -0.15, l: [0.3, 0.7], r: [0.3, 0.7] });
     sock.visible = t >= T.wear;
   }
   // ---------------- teacher hides behind the lamp post
   if (between(t, T.teacher, T.every)) {
     const peek = seg(t, T.completely + 0.25, T.completely + 0.55);
-    put(teacher, TEACH_LAMP.clone().add(V3(lerp(0, 0.32, eout(peek)), 0, -0.32)), 0, { face: peek > 0 ? "happy" : "neutral", tilt: lerp(0, 0.25, peek), head: [0, 0], l: [0.05, 0.05], r: [0.05, 0.05] });
+    put(teacher, TEACH_LAMP.clone().add(V3(lerp(0, 0.4, eout(peek)), 0, -0.32)), 0, { face: peek > 0 ? "happy" : "neutral", tilt: lerp(0, -0.38, eout(peek)), head: [0, 0], l: [0.05, 0.05], r: [0.05, 0.05] });
     put(hero, TEACH_LAMP.clone().add(V3(2.6, 0, 1.6)), -0.9, { ...heroIdle(t), face: peek > 0 ? "shock" : "annoyed", head: [0.1 * Math.sin(t * 3), 0] });
   }
   // ---------------- the whole town jogs: HUSS! HUSS! HUSS!
@@ -169,9 +171,9 @@ function pose(t) {
     let p = { ...jog(t, 0, 0.5), hop: Math.abs(Math.sin(t * 6)) * 0.05, lean: 0.25, face: "worried", sweat: t, jiggle: Math.sin(t * 12) * 1.2, head: [0, -0.15] };
     if (t < T.b1 - 0.1) p = { ...heroIdle(t), face: "determined", l: [0.4, 0.5], r: [0.4, 0.5] };
     if (t >= T.mailbox) p = { face: "sad", sweat: t, l: [0.6, 0.3], r: [1.4, 0.1], lean: 0.35, head: [0, 0.25] };
-    if (t >= T.then) { const u = eout(seg(t, T.then, T.then + 0.5)); p = { face: "sleep", sweat: t * 0.3, rx: -PI / 2 * u, l: [2.8, 0.3], r: [2.8, 0.3], jiggle: Math.sin(t * 2.5) * 0.8 }; }
-    put(hero, t >= T.then ? MAILBOX.clone().add(V3(0.9, lerp(0, 0.62, seg(t, T.then, T.then + 0.5)), 0.6 + lerp(0, 0.5, seg(t, T.then, T.then + 0.5)))) : pos, PI, p);
-    if (t >= T.nap) { zz.visible = true; const u = (t * 0.8) % 1; zz.position.copy(MAILBOX).add(V3(1.2 + u * 0.4, 1.4 + u * 0.9, 0.2)); zz.scale.setScalar(0.3 + u * 0.4); }
+    if (t >= T.then) { const u = eout(seg(t, T.then, T.then + 0.6)); p = { face: u > 0.8 ? "sleep" : "sad", sweat: t * 0.3, rz: -PI / 2 * u, l: [2.9, 0.3], r: [0.2, 0.3], jiggle: Math.sin(t * 2.5) * 0.8 }; }
+    put(hero, t >= T.then ? MAILBOX.clone().add(V3(0.7, 0.6 * eout(seg(t, T.then, T.then + 0.6)), 0.8)) : pos, t >= T.then ? 0 : PI, p);
+    if (t >= T.nap) { zz.visible = true; const u = (t * 0.8) % 1; zz.position.copy(MAILBOX).add(V3(3.1 + u * 0.3, 1.5 + u * 0.9, 0.9)); zz.scale.setScalar(0.3 + u * 0.4); }
   }
   // ---------------- the big wind: everyone flies away, except me
   if (between(t, T.but, T.now)) {
@@ -233,25 +235,25 @@ const SH = [
   rw(0.0, "town", V3(4, 10, 40), V3(0.8, 2.3, 26.6), V3(0, 1, 20), () => hero.headWorld().add(V3(0, -0.3, 0)), { fov: 46, punch: 0.2 }),   // swoop down the street to the hero
   sh(T.except, "town", body(hero, 1.15), 0.1, 3.6, 0.2, { whip: 1, dd: -0.8, fov: 40, punch: 0.25 }),
   sh(T.me, "town", hh(hero), 0.0, 3.2, 0.05, { dd: -0.4, fov: 36, punch: 0.3 }),
-  sh(T.neighbor, "town", V3(-0.8, 1.6, 22), 0.15, 5.2, 0.4, { whip: -1, dd: -0.6, fov: 40 }),
-  sh(T.gone, "town", V3(-1.2, 1.7, 22), 0.05, 4.2, 0.2, { dd: -0.3, fov: 38, punch: 0.25 }),
-  sh(T.mom, "town", V3(4.4, 1.7, 6.2), -0.25, 5.0, 0.4, { whip: 1, dd: -0.6, fov: 40 }),
-  sh(T.wear, "town", () => hero.root.position.clone().add(V3(0.3, 0.45, 0.3)), 0.7, 2.6, 0.5, { whip: -1, dd: -0.3, fov: 40 }),   // the sock
+  sh(T.neighbor, "town", V3(-0.6, 1.3, 22), 0.0, 7.6, 0.5, { whip: -1, dd: -0.8, fov: 40 }),
+  sh(T.gone, "town", V3(-0.7, 1.4, 22), 0.0, 6.8, 0.3, { dd: -0.4, fov: 38, punch: 0.25 }),
+  sh(T.mom, "town", V3(4.55, 1.5, 6.15), 0.0, 8.0, 0.4, { whip: 1, dd: -0.8, fov: 40 }),
+  sh(T.wear, "town", () => hero.root.position.clone().add(V3(0.2, 1.0, 0.3)), 0.6, 4.6, 0.2, { whip: -1, dd: -0.4, fov: 40 }),   // the sock
   sh(T.sock + 0.4, "town", hh(hero), 0.6, 2.4, 0.05, { fov: 36 }),
-  sh(T.teacher, "town", V3(-5.2, 1.8, -6), 0.25, 5.2, 0.3, { whip: 1, dd: -0.8, fov: 40 }),
-  sh(T.completely, "town", V3(-4.6, 2.3, -6.3), 0.15, 4.6, 0.1, { dd: -0.5, fov: 38, punch: 0.2 }),
+  sh(T.teacher, "town", V3(-5.2, 2.0, -6), 0.0, 9.0, 0.1, { whip: 1, dd: -1.0, fov: 40 }),
+  sh(T.completely, "town", V3(-4.9, 2.3, -6.3), 0.0, 6.0, 0.1, { dd: -0.6, fov: 38, punch: 0.2 }),
   rw(T.every, "town", V3(-3.5, 1.3, -6), V3(-2.6, 1.6, 0), V3(0, 1.6, 12), V3(0, 1.6, 4), { fov: 44 }),            // joggers come at us
   sh(T.h1, "town", () => town[0].headWorld(), PI + 0.35, 2.6, 0.0, { whip: 1, fov: 38, punch: 0.3 }),
-  sh(T.h2, "town", () => town[3].headWorld(), PI - 0.35, 2.6, 0.0, { whip: -1, fov: 38, punch: 0.3 }),
-  sh(T.h3, "town", () => V3(0, 1.8, 20 - (T.h3 - T.every) * 4.2 - 4), PI, 6.5, 0.5, { whip: 1, fov: 44, punch: 0.3 }),
+  sh(T.h2, "town", () => town[3].headWorld(), PI - 0.35, 2.6, 0.0, { fov: 38, punch: 0.3 }),
+  sh(T.h3, "town", () => V3(0, 1.8, 20 - (T.h3 - T.every) * 4.2 - 4), PI, 6.5, 0.5, { fov: 44, punch: 0.3 }),
   sh(T.so, "town", hh(hero), PI - 0.3, 2.6, 0.0, { whip: -1, dd: -0.3, fov: 38 }),
-  sh(T.b1 - 0.1, "town", body(hero, 1.0), PI - 0.6, 4.2, 0.4, { dd: -0.4, dyaw: 0.3, fov: 40 }),
+  sh(T.b1 - 0.1, "town", body(hero, 1.0), PI - 0.5, 5.2, 0.5, { dd: -0.4, dyaw: 0.3, fov: 40 }),
   sh(T.made, "town", () => MAILBOX.clone().add(V3(0.5, 1.1, 0.3)), PI - 0.9, 4.0, 0.6, { whip: 1, fov: 40 }),
-  sh(T.then, "town", () => MAILBOX.clone().add(V3(0.6, 0.9, 0.6)), 0.5, 4.2, 1.8, { dd: -0.6, fov: 40 }),
+  sh(T.then, "town", () => MAILBOX.clone().add(V3(1.9, 0.7, 0.8)), 0.05, 7.0, 1.0, { dd: -0.8, fov: 40 }),
   rw(T.but, "town", V3(0, 4, WINDP.z + 14), V3(0, 2.2, WINDP.z + 9), V3(0, 3, WINDP.z - 10), V3(0, 2, WINDP.z), { fov: 46, punch: 0.2 }),
   sh(T.weighs, "town", V3(-1, 1.8, WINDP.z - 3), 0.2, 8.5, 1.0, { whip: -1, dd: -1.2, fov: 44 }),
-  sh(T.momFlew, "town", () => mom.headWorld(), 0.5, 3.6, 0.2, { whip: 1, fov: 40 }),
-  sh(T.teachFlew, "town", () => teacher.headWorld(), 0.4, 3.6, 0.2, { whip: -1, fov: 40 }),
+  sh(T.momFlew, "town", () => mom.headWorld(), 0.3, 5.2, 0.2, { fov: 42 }),
+  sh(T.teachFlew, "town", () => teacher.headWorld(), 0.3, 5.2, 0.2, { fov: 42 }),
   sh(T.mailman, "town", () => mailman.headWorld(), 0.5, 4.2, 0.2, { whip: 1, fov: 44 }),
   rw(T.everyone, "town", V3(0, 0.6, WINDP.z + 8), V3(0, 0.8, WINDP.z + 6.5), V3(0, 3.4, WINDP.z - 2), V3(0, 3, WINDP.z - 1), { fov: 48 }),   // low hero shot, people fly overhead
   sh(T.grab, "town", hh(hero), 0.1, 2.5, 0.1, { whip: 1, fov: 36, punch: 0.35 }),
