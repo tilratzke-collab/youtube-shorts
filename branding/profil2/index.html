@@ -1,0 +1,21 @@
+<!doctype html><html><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1080"></canvas>
+<script type="module">
+// Channel avatar: the "In this town" hero in the blocky avatar look, shocked, golden-hour town behind.
+import * as B from "./lib/blockworld.js";
+import { buildSet, Looker, shadows } from "./lib/looks.js";
+const { THREE, V3 } = B;
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("c"), antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(1080, 1080, false); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.shadowMap.enabled = true;
+const { scene, H } = buildSet();
+const P = V3(-4.6, 0, 30);
+const hero = new Looker(scene, { skin: "#f2c09a", shirt: "#e9eef8", pants: "#1f2a44", shoes: "#c98a3a", hair: "spiky", hairColor: "#5a3418", jaw: 0, hoodie: true });
+hero.set({ pos: P, rotY: -0.3, face: new URLSearchParams(location.search).get("face") || "shock", l: [0.12, 0.2], r: [0.12, 0.2], head: [-0.12, 0.06], headTilt: 0.06, lean: -0.06 });
+shadows(scene);
+const cam = new THREE.PerspectiveCamera(34, 1, 0.05, 900);
+const head = hero.headWorld();
+cam.position.copy(head).add(V3(-0.5, -0.05, 3.3)); cam.lookAt(head.clone().add(V3(0, -0.12, 0)));
+H.aim(P.x, P.z);
+window.__ready = () => { renderer.render(scene, cam); return true; };
+window.__scene = scene;
+</script></body></html>
